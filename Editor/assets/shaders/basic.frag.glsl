@@ -5,20 +5,20 @@ in vec2 TexCoord;
 out vec4 FragColor;
 
 // Material uniforms
-uniform vec3 Color;
-uniform sampler2D ColorMap;
+uniform vec3 u_color;
+uniform sampler2D u_colorMap;
 
-uniform bool HasColorMap;
+uniform bool u_hasColorMap;
 
 void main() {
-    vec4 FinalColor;
+    vec4 finalColor;
 
-    if (HasColorMap) {
-        FinalColor = texture(ColorMap, TexCoord) * vec4(Color, 1.0);
+    if (u_hasColorMap) {
+        finalColor = texture(u_colorMap, TexCoord) * vec4(u_color, 1.0);
     }
     else {
-        FinalColor = vec4(Color, 1.0);
+        finalColor = vec4(u_color, 1.0);
     }
 
-    FragColor = FinalColor;
+    FragColor = finalColor;
 }

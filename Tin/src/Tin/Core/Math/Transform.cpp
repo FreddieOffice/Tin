@@ -1,5 +1,5 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Renderer/DataStructures/Transform.hpp"
+#include "Tin/Core/Math/Transform.hpp"
 
 namespace Tin {
 	Transform::Transform(const glm::vec3& position, const glm::vec3& rotation, const glm::vec3& scale) : Position(position), Rotation(rotation), Scale(scale) {}

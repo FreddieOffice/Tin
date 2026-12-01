@@ -37,7 +37,7 @@ namespace Tin {
 			return;
 		}
 
-		SetShape(shape);
+		ChangeShape(shape);
 		m_shape = shape;
 		ReloadBuffers(m_vertices, m_indices);
 	}

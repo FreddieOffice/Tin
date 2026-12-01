@@ -1,10 +1,9 @@
 #pragma once
 
-#include "Tin/Renderer/DataStructures/Vertex.hpp"
-#include "Tin/Renderer/DataStructures/Material.hpp"
-#include "Tin/Renderer/DataStructures/Transform.hpp"
+#include "Tin/Core/Math/Vertex.hpp"
+#include "Tin/Core/Math/Transform.hpp"
 
-#include "Tin/Renderer/Resources/Shader.hpp"
+#include "Tin/Renderer/Resources/Material.hpp"
 
 namespace Tin {
     enum class Shape {

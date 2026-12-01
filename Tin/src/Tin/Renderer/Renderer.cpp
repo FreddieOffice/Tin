@@ -54,12 +54,12 @@ namespace Tin {
 
             out vec3 TexCoords;
 
-            uniform mat4 CamProjection;
-            uniform mat4 CamView;
+            uniform mat4 u_camProjection;
+            uniform mat4 u_camView;
 
             void main() {
                 TexCoords = aPos;
-                vec4 pos = CamProjection * CamView * vec4(aPos, 1.0);
+                vec4 pos = u_camProjection * u_camView * vec4(aPos, 1.0);
                 gl_Position = pos.xyww;
             }
         )";
@@ -70,10 +70,10 @@ namespace Tin {
 
             in vec3 TexCoords;
 
-            uniform samplerCube skybox;
+            uniform samplerCube u_skybox;
 
             void main() {
-                FragColor = texture(skybox, TexCoords);
+                FragColor = texture(u_skybox, TexCoords);
             }
         )";
     }
@@ -104,7 +104,7 @@ namespace Tin {
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
     }
 
-    void Renderer::Destroy() {
+    Renderer::~Renderer() {
         glDeleteVertexArrays(1, &m_skyboxVao);
         glDeleteBuffers(1, &m_skyboxVbo);
         m_skyboxShader.Destroy();
@@ -167,8 +167,8 @@ namespace Tin {
             if (cmd.shader != currentShader) {
                 currentShader = cmd.shader;
                 currentShader->Use();
-                currentShader->SetUniformMat4("CamProjection", m_projectionMatrix);
-                currentShader->SetUniformMat4("CamView", m_viewMatrix);
+                currentShader->SetUniformMat4("u_camProjection", m_projectionMatrix);
+                currentShader->SetUniformMat4("u_camView", m_viewMatrix);
             }
 
             // Bind material
@@ -179,7 +179,7 @@ namespace Tin {
 
             // Render the mesh
             glBindVertexArray(cmd.mesh->GetVao());
-            currentShader->SetUniformMat4("Model", cmd.transform);
+            currentShader->SetUniformMat4("u_model", cmd.transform);
 		    glDrawElements(GL_TRIANGLES, cmd.mesh->GetIndicesCount(), GL_UNSIGNED_INT, nullptr);
 
             ++m_drawCalls;
@@ -215,8 +215,8 @@ namespace Tin {
         glDepthFunc(GL_LEQUAL);
 
         m_skyboxShader.Use();
-        m_skyboxShader.SetUniformMat4("CamProjection", m_projectionMatrix);
-        m_skyboxShader.SetUniformMat4("CamView", glm::mat4(glm::mat3(m_viewMatrix))); // Remove translation
+        m_skyboxShader.SetUniformMat4("u_camProjection", m_projectionMatrix);
+        m_skyboxShader.SetUniformMat4("u_camView", glm::mat4(glm::mat3(m_viewMatrix))); // Remove translation
 
         // Bind the cubemap
         glActiveTexture(GL_TEXTURE0);

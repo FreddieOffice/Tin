@@ -1,9 +1,9 @@
 #pragma once
 
+#include "Tin/Core/Math/Color.hpp"
+
 #include "Tin/Renderer/Resources/Shader.hpp"
 #include "Tin/Renderer/Resources/Texture.hpp"
-
-#include "Tin/Renderer/DataStructures/Color.hpp"
 
 #include <string>
 

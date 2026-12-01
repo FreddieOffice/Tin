@@ -1,5 +1,5 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Renderer/DataStructures/Color.hpp"
+#include "Tin/Core/Math/Color.hpp"
 
 namespace Tin {
     Color::Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}

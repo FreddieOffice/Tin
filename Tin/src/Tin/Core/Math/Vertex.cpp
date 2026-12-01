@@ -1,5 +1,5 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Renderer/DataStructures/Vertex.hpp"
+#include "Tin/Core/Math/Vertex.hpp"
 
 namespace Tin {
     Vertex::Vertex(glm::vec3 position, glm::vec2 textureUV) : Position(position), TextureUV(textureUV) {}

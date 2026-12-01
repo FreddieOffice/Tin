@@ -292,7 +292,7 @@ void EditorApp::Run() {
             // Info
             glm::dvec2 mousePos = inputHandler.GetCursorPosition();
             ImGui::Text("%s", FPSandMS.c_str());
-            ImGui::Text("Mouse pos: %.1d, %.1d", mousePos.x, mousePos.y);
+            ImGui::Text("Mouse pos: %.0f, %.0f", mousePos.x, mousePos.y);
             ImGui::Text("Draw calls: %d", renderer.GetDrawCalls());
             ImGui::Text("Triangle count: %d", renderer.GetTriangleCount());
             ImGui::Separator();
@@ -335,7 +335,7 @@ void EditorApp::Run() {
 
             ImGui::Separator();
 
-            if (ImGui::MenuItem("Exit", "CTRL + X")) {
+            if (ImGui::MenuItem("Exit")) {
                 window.Close();
             }
 
@@ -387,7 +387,7 @@ void EditorApp::Run() {
                 activeScene->Render(renderer);
                 renderer.EndScene();
 
-                // // Temporary solution
+                // Temporary solution
                 if (activeScene->environment.type == Tin::SkyType::Skybox) {
                     renderer.RenderSkybox();
                 }
@@ -413,9 +413,6 @@ void EditorApp::Run() {
 
     // Cleanup
     Gui::Shutdown();
-
-    sceneManager.Destroy();
-    window.Destroy();
 }
 
 // Send the editor app over to Tin

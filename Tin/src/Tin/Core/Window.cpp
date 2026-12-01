@@ -90,7 +90,7 @@ namespace Tin {
         glViewport(0, 0, m_framebufferSize.x, m_framebufferSize.y);
     }
 
-    void Window::Destroy() {
+    Window::~Window() {
         glfwDestroyWindow(m_glfwHandle);
     }
 

@@ -6,8 +6,7 @@ namespace Tin {
     class SceneManager {
     public:
         SceneManager();
-
-        void Destroy();
+        ~SceneManager();
 
         // Sets the active scene
         void SetActiveScene(std::shared_ptr<Scene> scene);

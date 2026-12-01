@@ -31,11 +31,8 @@ project "Tin"
     pchheader "Tin/TinPCH.hpp"
     pchsource "src/Tin/TinPCH.cpp"
 
-    filter "files:src/vendor/**.cpp"
-        flags {"NoPCH"}
-
-    filter "files:src/vendor/**.c"
-        flags {"NoPCH"}
+    filter "files:src/vendor/**.*"
+        enablepch "Off"
 
     filter {}
 

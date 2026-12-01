@@ -35,9 +35,8 @@ namespace Tin {
         // Setting size.x or size.y to a negative number will make the window be as big as the screen on that axis
         // Setting position.x or position.y to a negative number will center the window on that axis
         explicit Window(const WindowConfig& config);
-
-        // Destroys the window
-        void Destroy();
+        ~Window();
+        
         // Swaps the front and back buffers
         void SwapBuffers() const;
         // Updates the window size and window position

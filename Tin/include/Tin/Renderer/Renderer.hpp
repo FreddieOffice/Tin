@@ -1,15 +1,14 @@
 #pragma once
 
 #include "Tin/Core/Window.hpp"
-
-#include "Tin/Renderer/DataStructures/Color.hpp"
-#include "Tin/Renderer/DataStructures/Material.hpp"
-#include "Tin/Renderer/DataStructures/Transform.hpp"
+#include "Tin/Core/Math/Color.hpp"
+#include "Tin/Core/Math/Transform.hpp"
 
 #include "Tin/Renderer/Objects/Camera.hpp"
 #include "Tin/Renderer/Objects/Mesh.hpp"
 #include "Tin/Renderer/Objects/Skybox.hpp"
 
+#include "Tin/Renderer/Resources/Material.hpp"
 #include "Tin/Renderer/Resources/Shader.hpp"
 
 #include "glm/glm.hpp"
@@ -27,9 +26,8 @@ namespace Tin {
     class Renderer {
     public:
         Renderer();
+        ~Renderer();
 
-        // Destroys the renderer
-        void Destroy();
         // Clears the color, depth and stencil buffers
         void Clear() const;
         // Captures an area and writes it to an image

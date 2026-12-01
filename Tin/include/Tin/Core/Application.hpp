@@ -17,5 +17,5 @@ namespace Tin {
     };
 
     // To be defined in client
-    extern std::unique_ptr<Tin::Application> CreateApplication();
+    extern std::unique_ptr<Application> CreateApplication();
 }

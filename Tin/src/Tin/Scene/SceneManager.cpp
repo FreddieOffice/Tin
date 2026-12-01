@@ -6,7 +6,7 @@ namespace Tin {
 
     }
 
-    void SceneManager::Destroy() {
+    SceneManager::~SceneManager() {
         m_activeScene->Destroy();
     }
 
