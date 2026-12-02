@@ -136,9 +136,9 @@ namespace Tin {
         int32_t result = stbi_write_png(filename.c_str(), size.x, size.y, 3, pixelData.data(), size.x * 3);
 
         if (result == 0) {
-			Logger::Log(Logger::Level::Error, "Tin", ("Failed to capture to " + filename));
+			Logger::Log(Logger::Level::Error, ("Failed to capture to " + filename));
 		} else {
-            Logger::Log(Logger::Level::Info, "Tin", ("Successfully saved a capture to " + filename));
+            Logger::Log(Logger::Level::Info, ("Successfully saved a capture to " + filename));
 		}
     }
 

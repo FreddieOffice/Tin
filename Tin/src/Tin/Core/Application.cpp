@@ -3,20 +3,20 @@
 
 namespace Tin {
     static void GLFWErrorCallback(int32_t error, const char* description) {
-        Logger::Log(Logger::Level::Error, "GLFW", std::string(description));
+        Logger::Log(Logger::Level::Error, std::string(description));
     }
 
     Application::Application() {
         // Initialize glfw
         if (!glfwInit()) {
-            Logger::Log(Logger::Level::Error, "GLFW", "Failed to initialize GLFW!");
+            Logger::Log(Logger::Level::Error, "Failed to initialize GLFW!");
             return;
         }
 
-        Logger::Log(Logger::Level::Info, "GLFW", "GLFW initialized successfully");
+        Logger::Log(Logger::Level::Info, "GLFW initialized successfully");
         glfwSetErrorCallback(GLFWErrorCallback);
 
-        Logger::Log(Logger::Level::Info, "Tin", "Application created successfully");
+        Logger::Log(Logger::Level::Info, "Application created successfully");
     }
 
     Application::~Application() {

@@ -10,6 +10,6 @@ namespace Tin {
             Error
         };
 
-        void Log(Level level, const std::string& location, const std::string& message);
+        void Log(Level level, const std::string& message);
     }
 }

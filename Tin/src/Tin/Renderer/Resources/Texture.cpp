@@ -7,7 +7,7 @@ namespace Tin {
 
 		uint8_t* data = stbi_load(filename.c_str(), &m_size.x, &m_size.y, &m_channels, STBI_default);
 		if (!data) {
-			Logger::Log(Logger::Level::Error, "Tin", ("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
+			Logger::Log(Logger::Level::Error, ("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
 			return;
 		}
 
@@ -47,7 +47,7 @@ namespace Tin {
 
 		stbi_image_free(data);
 
-		Logger::Log(Logger::Level::Info, "Tin", ("Texture with id " + std::to_string(m_id) + " and filename " + filename + " was successfully created"));
+		Logger::Log(Logger::Level::Info, ("Texture with id " + std::to_string(m_id) + " and filename " + filename + " was successfully created"));
 	}
 
 	void Texture::Bind() const {
@@ -65,7 +65,7 @@ namespace Tin {
 
 	void Texture::ChangeTexture(const std::string& filename) {
 		if (m_id == 0) {
-			Logger::Log(Logger::Level::Error, "Tin", ("Failed to change texture with id " + std::to_string(m_id) + ":\n" + "Original texture was invalid"));
+			Logger::Log(Logger::Level::Error, ("Failed to change texture with id " + std::to_string(m_id) + ":\n" + "Original texture was invalid"));
 			return;
 		}
 
@@ -73,7 +73,7 @@ namespace Tin {
 
 		uint8_t* data = stbi_load(filename.c_str(), &m_size.x, &m_size.y, &m_channels, STBI_default);
 		if (!data) {
-			Logger::Log(Logger::Level::Error, "Tin", ("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
+			Logger::Log(Logger::Level::Error, ("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
 			return;
 		}
 
@@ -104,7 +104,7 @@ namespace Tin {
 
 		stbi_image_free(data);
 
-		Logger::Log(Logger::Level::Info, "Tin", ("Successfully changed texture with id " + std::to_string(m_id) + " and filename " + m_filename + " to " + filename));
+		Logger::Log(Logger::Level::Info, ("Successfully changed texture with id " + std::to_string(m_id) + " and filename " + m_filename + " to " + filename));
 
 		m_filename = filename;
 	}

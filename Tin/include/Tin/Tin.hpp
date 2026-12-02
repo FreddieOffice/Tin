@@ -32,3 +32,7 @@
 // Scene
 #include "Tin/Scene/Scene.hpp"
 #include "Tin/Scene/SceneManager.hpp"
+
+// Audio
+#include "Tin/Audio/AudioEngine.hpp"
+#include "Tin/Audio/Sound.hpp"

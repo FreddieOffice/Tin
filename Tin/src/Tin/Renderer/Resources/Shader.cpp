@@ -115,10 +115,10 @@ namespace Tin {
             glGetProgramInfoLog(m_id, length-2, nullptr, infoLog.data());
 
             // Output the info log
-            Logger::Log(Logger::Level::Error, "Tin", ("Shader program with id " + std::to_string(m_id) + " linking error:\n" + infoLog.data()));
+            Logger::Log(Logger::Level::Error, ("Shader program with id " + std::to_string(m_id) + " linking error:\n" + infoLog.data()));
             return;
         } else {
-            Logger::Log(Logger::Level::Info, "Tin", ("Shader program with id " + std::to_string(m_id) + " was successfully linked"));
+            Logger::Log(Logger::Level::Info, ("Shader program with id " + std::to_string(m_id) + " was successfully linked"));
         }
     }
 
@@ -153,9 +153,9 @@ namespace Tin {
             glGetShaderInfoLog(shader, length-2, nullptr, infoLog.data());
 
             // Output the info log
-            Logger::Log(Logger::Level::Error, "Tin", ("Shader compilation error for " + name + " with id " + std::to_string(shader) + ":\n" + infoLog.data()));
+            Logger::Log(Logger::Level::Error, ("Shader compilation error for " + name + " with id " + std::to_string(shader) + ":\n" + infoLog.data()));
         } else {
-            Logger::Log(Logger::Level::Info, "Tin", (name + " with id " + std::to_string(shader) + " was successfully compiled"));
+            Logger::Log(Logger::Level::Info, (name + " with id " + std::to_string(shader) + " was successfully compiled"));
         }
 
         return shader;
@@ -164,7 +164,7 @@ namespace Tin {
     int32_t Shader::GetUniformLocation(const std::string& name) const {
         int32_t location = glGetUniformLocation(m_id, name.c_str());
         if (location == -1) {
-            Logger::Log(Logger::Level::Error, "Tin", ("Failed to get uniform location with name " + name));
+            Logger::Log(Logger::Level::Error, ("Failed to get uniform location with name " + name));
         }
 
         return location;

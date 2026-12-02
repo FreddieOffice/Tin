@@ -15,7 +15,7 @@ namespace Tin::Utils {
 
             return contents;
         } else {
-            Logger::Log(Logger::Level::Error, "Tin", ("Failed to read file " + filepath));
+            Logger::Log(Logger::Level::Error, ("Failed to read file " + filepath));
             return "";
         }
     }

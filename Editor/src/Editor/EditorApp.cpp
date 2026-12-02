@@ -203,6 +203,12 @@ void EditorApp::Run() {
     float cameraSpeed = 20.0f;
     float cameraSensitivity = 180.0f;
 
+    // Sound
+    Tin::AudioEngine audioEngine;
+    Tin::Sound sound(audioEngine, "assets/audio/cipher.mp3");
+    sound.SetLooping(true);
+    sound.Play();
+
     // ImGui
     Gui::SetupImGui(window);
 

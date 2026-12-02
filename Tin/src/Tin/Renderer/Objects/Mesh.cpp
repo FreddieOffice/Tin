@@ -8,7 +8,7 @@ namespace Tin {
 
 	Mesh::Mesh(const Shape& shape, Material& material) : material(&material), m_shape(shape) {
 		if (shape == Shape::Custom) {
-			Logger::Log(Logger::Level::Warning, "Tin", "Cannot make a mesh with shape \"custom\", it is only for meshes that have custom mesh data");
+			Logger::Log(Logger::Level::Warning, "Cannot make a mesh with shape \"custom\", it is only for meshes that have custom mesh data");
 			return;
 		}
 
@@ -33,7 +33,7 @@ namespace Tin {
 
 	void Mesh::SetShape(const Shape& shape) {
 		if (shape == Shape::Custom) {
-			Logger::Log(Logger::Level::Warning, "Tin", "Cannot set shape of mesh to be \"custom\", it is only for meshes that have custom mesh data");
+			Logger::Log(Logger::Level::Warning, "Cannot set shape of mesh to be \"custom\", it is only for meshes that have custom mesh data");
 			return;
 		}
 

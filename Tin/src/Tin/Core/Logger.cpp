@@ -45,11 +45,11 @@ namespace Tin {
             }
         }
 
-        void Log(Level level, const std::string& location, const std::string& message) {
+        void Log(Level level, const std::string& message) {
             std::scoped_lock<std::mutex> lock(logMutex);
 
             SetTextColor(White);
-            std::cout << CurrentDateTime() << " " << location << ": "; // Location is where the error comes from
+            std::cout << CurrentDateTime() << " ";
             SetTextColor(typeColors[static_cast<uint8_t>(level)]);
             std::cout << LevelToString(level) << ": ";
             SetTextColor(messageColors[static_cast<uint8_t>(level)]);
