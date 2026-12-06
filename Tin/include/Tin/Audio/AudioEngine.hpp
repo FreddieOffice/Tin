@@ -14,7 +14,7 @@ namespace Tin {
         void PlayOnce(const std::string& filename);
 
         // Returns miniaudio engine
-        ma_engine* GetMiniaudioEngine() const;
+        [[nodiscard]] ma_engine* GetMiniaudioEngine() const;
     private:
         std::unique_ptr<ma_engine> m_engine;
     };

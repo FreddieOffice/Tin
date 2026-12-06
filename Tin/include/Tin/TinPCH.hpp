@@ -12,6 +12,9 @@
 
 // General
 #include <utility>
+#include <limits>
+#include <typeindex>
+#include <type_traits>
 
 // Data types, containers
 #include <cstdint>
@@ -34,7 +37,7 @@
 #include <mutex>
 #include <memory>
 
-// Time, system
+// Time, system, concurrency
 #include <chrono>
 #include <ctime>
 

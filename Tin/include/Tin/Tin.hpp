@@ -15,6 +15,11 @@
 #include "Tin/Core/Math/Transform.hpp"
 #include "Tin/Core/Math/Vertex.hpp"
 
+//// ECS
+#include "Tin/Core/ECS/Entity.hpp"
+#include "Tin/Core/ECS/View.hpp"
+#include "Tin/Core/ECS/Registry.hpp"
+
 // Renderer
 #include "Tin/Renderer/Renderer.hpp"
 

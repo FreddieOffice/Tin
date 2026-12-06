@@ -20,9 +20,9 @@ namespace Tin {
         void Stop();
 
         // Checks if the sound is playing
-        bool IsPlaying() const;
+        [[nodiscard]] bool IsPlaying() const;
         // Checks if the sound is looping
-        bool IsLooping() const;
+        [[nodiscard]] bool IsLooping() const;
 
         // Sets the sound volume
         void SetVolume(float volume);
@@ -32,13 +32,13 @@ namespace Tin {
         void SetLooping(bool looping);
 
         // Returns the sound volume
-        float GetVolume() const;
+        [[nodiscard]] float GetVolume() const;
         // Returns the sound pitch
-        float GetPitch() const;
+        [[nodiscard]] float GetPitch() const;
         // Returns the length in seconds
-        float GetLength() const;
+        [[nodiscard]] float GetLength() const;
         // Returns the miniaudio sound handle
-        ma_sound GetMiniaudioHandle() const;
+        [[nodiscard]] ma_sound GetMiniaudioHandle() const;
     private:
         ma_sound m_handle;
 
