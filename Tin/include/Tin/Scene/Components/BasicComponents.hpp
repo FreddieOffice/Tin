@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace Tin::ECS {
+namespace Tin {
     struct IdentityComponent {
         std::string name = "Object";
         std::string tag = "Default";

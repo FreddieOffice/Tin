@@ -38,6 +38,11 @@
 #include "Tin/Scene/Scene.hpp"
 #include "Tin/Scene/SceneManager.hpp"
 
+//// Components
+#include "Tin/Scene/Components/BasicComponents.hpp"
+#include "Tin/Scene/Components/LightComponents.hpp"
+#include "Tin/Scene/Components/MeshRenderer.hpp"
+
 // Audio
 #include "Tin/Audio/AudioEngine.hpp"
 #include "Tin/Audio/Sound.hpp"

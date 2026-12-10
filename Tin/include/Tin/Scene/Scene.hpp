@@ -1,6 +1,7 @@
 #pragma once
 
-#include "Tin/Renderer/Objects/Mesh.hpp"
+#include "Tin/Core/ECS/Registry.hpp"
+
 #include "Tin/Renderer/Objects/Camera.hpp"
 #include "Tin/Renderer/Renderer.hpp"
 
@@ -13,9 +14,15 @@ namespace Tin {
     };
 
     struct Environment {
+        // Sky
+
         SkyType type;
         std::vector<std::string> skyboxFaces;
         Color solidColor;
+
+        // Lighting
+
+        float ambientStrength = 0.3f;
     };
 
     class Scene {
@@ -25,22 +32,26 @@ namespace Tin {
 
         Scene(const std::string& name, const Shader& basicShader, const Environment& environment);
 
-        // Renders the scene
-        void Render(Renderer& renderer);
-        // Destroys the scene
+        // On render
+        void Render(Renderer& renderer, const Camera& camera);
+        // Destroys the scene and everything in it
         void Destroy();
 
-        // Adds a mesh to the scene
-        void AddMesh(const Mesh& mesh);
-        // Deletes a mesh from the scene
-        //void DeleteMesh(const Mesh& mesh);
+        // Creates an entity
+        // Optional name parameter (default is "Object")
+        Entity CreateEntity(const std::string& name = "Object");
+        // Destroys an entity
+        void DestroyEntity(Entity entity);
 
-        // Retrieves a mesh from the scene
-        //Mesh& GetMesh(const Mesh& mesh);
-        // Returns the meshes that are in the scene
-        //std::vector<Mesh>& GetMeshes();
+        // Checks if an entity is a descendant of another entity
+        [[nodiscard]] bool IsDescendant(Entity entity, Entity possibleAncestor);
+        // Sets the parent of an entity
+        void SetParent(Entity entity, Entity newParent);
+
+        // Returns the ECS registry
+        ECS::Registry& GetRegistry();
     private:
-        std::vector<Mesh> m_meshes;
+        ECS::Registry m_registry;
         Shader m_basicShader;
     };
 }

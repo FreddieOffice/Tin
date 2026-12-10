@@ -3,6 +3,8 @@ project "Editor"
     objdir ("%{wks.location}/obj/%{prj.name}/"..outputdir)
     targetdir ("%{wks.location}/bin/%{prj.name}/"..outputdir)
 
+    debugdir (_MAIN_SCRIPT_DIR.."/Editor")
+
     kind "ConsoleApp"
 
     includedirs {
@@ -23,7 +25,7 @@ project "Editor"
         "include/**.h",
         "include/**.hpp",
         "src/**.cpp",
-        "assets/**.*"
+        "assets/**"
     }
 
     -- Global Defines

@@ -16,5 +16,11 @@ namespace Tin {
 
 		// Returns the model matrix of the transform
 		[[nodiscard]] glm::mat4 GetModelMatrix() const;
+
+        glm::vec3 GetRight() const;
+
+        glm::vec3 GetUp() const;
+
+        glm::vec3 GetForward() const;
 	};
 }

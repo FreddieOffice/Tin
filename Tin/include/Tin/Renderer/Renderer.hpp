@@ -23,8 +23,18 @@ namespace Tin {
         Shader* shader;
     };
 
+    struct FrameUniforms {
+        glm::vec3 camPosition;
+        glm::vec3 lightDirection;
+        glm::vec3 lightColor;
+        float ambientStrength;
+        float lightIntensity;
+    };
+
     class Renderer {
     public:
+        FrameUniforms frameUniforms;
+
         Renderer();
         ~Renderer();
 
@@ -33,16 +43,16 @@ namespace Tin {
         // Captures an area and writes it to an image
         void SaveScreenshot(const std::string& filename, const glm::ivec2& position, const glm::ivec2& size) const;
 
-        // Set view projection
+        // Begins a scene
         void BeginScene(const Camera& camera);
         // Submit geometry
         void Submit(Mesh& mesh, Material& material, const glm::mat4& transform, Shader& shader);
-        // Render everything
+        // Sorts render command queue so its optimized, draws then flushes the command queue
         void EndScene();
 
         // Sets the clear color
         void SetClearColor(const Color& clearColor) const;
-        // Sets the opengl viewport size
+        // Sets the OpenGL viewport size
         void SetViewportSize(const glm::ivec2& size) const;
 
         // Sets the skybox
@@ -61,8 +71,9 @@ namespace Tin {
     private:
         // Render queue
         std::vector<RenderPacket> m_commandQueue;
-        glm::mat4 m_projectionMatrix{};
-        glm::mat4 m_viewMatrix{};
+        glm::mat4 m_projectionMatrix;
+        glm::mat4 m_viewMatrix;
+        FrameUniforms m_frameUniforms;
         uint32_t m_drawCalls = 0;
         uint32_t m_triangles = 0;
 

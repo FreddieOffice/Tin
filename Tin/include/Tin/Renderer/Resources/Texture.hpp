@@ -9,6 +9,7 @@
 namespace Tin {
     enum class TextureType {
         ColorMap = 0,
+        SpecularMap = 1
     };
 
 	class Texture {

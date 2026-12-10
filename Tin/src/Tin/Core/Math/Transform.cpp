@@ -20,4 +20,17 @@ namespace Tin {
 
 		return transform;
 	}
+
+    glm::vec3 Transform::GetRight() const {
+        return glm::normalize(glm::vec3(GetModelMatrix()[0]));
+    }
+
+    glm::vec3 Transform::GetUp() const {
+        return glm::normalize(glm::vec3(GetModelMatrix()[1]));
+    }
+
+    glm::vec3 Transform::GetForward() const {
+        // Left handedness
+        return glm::normalize(glm::vec3(GetModelMatrix()[2]));
+    }
 }

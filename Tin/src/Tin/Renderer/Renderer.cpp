@@ -167,8 +167,17 @@ namespace Tin {
             if (cmd.shader != currentShader) {
                 currentShader = cmd.shader;
                 currentShader->Use();
+
+                // Setting camera uniforms
                 currentShader->SetUniformMat4("u_camProjection", m_projectionMatrix);
                 currentShader->SetUniformMat4("u_camView", m_viewMatrix);
+                currentShader->SetUniformVec3("u_camPosition", frameUniforms.camPosition);
+
+                // Lighting uniforms
+                currentShader->SetUniformFloat("u_ambientStrength", frameUniforms.ambientStrength);
+                currentShader->SetUniformFloat("u_lightIntensity", frameUniforms.lightIntensity);
+                currentShader->SetUniformVec3("u_lightDirection", frameUniforms.lightDirection);
+                currentShader->SetUniformVec3("u_lightColor", frameUniforms.lightColor);
             }
 
             // Bind material

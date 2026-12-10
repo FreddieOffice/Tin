@@ -151,50 +151,44 @@ void EditorApp::Run() {
     auto scene = std::make_shared<Tin::Scene>("Scene1", basicShader, environment);
     sceneManager.SetActiveScene(scene);
 
+    Tin::ECS::Registry& registry = scene->GetRegistry();
+
     // Create textures and materials
-    auto planksTex = std::make_shared<Tin::Texture>("assets/textures/planks.png", Tin::TextureType::ColorMap);
-    auto crateTex = std::make_shared<Tin::Texture>("assets/textures/crate.png", Tin::TextureType::ColorMap);
-    auto containerTex = std::make_shared<Tin::Texture>("assets/textures/container.png", Tin::TextureType::ColorMap);
-    auto container2Tex = std::make_shared<Tin::Texture>("assets/textures/container2.png", Tin::TextureType::ColorMap);
-    auto metalTex = std::make_shared<Tin::Texture>("assets/textures/metal.png", Tin::TextureType::ColorMap);
-    auto metal2Tex = std::make_shared<Tin::Texture>("assets/textures/metal2.png", Tin::TextureType::ColorMap);
-    auto marbleTex = std::make_shared<Tin::Texture>("assets/textures/marble.jpg", Tin::TextureType::ColorMap);
-    auto brickTex = std::make_shared<Tin::Texture>("assets/textures/brick.png", Tin::TextureType::ColorMap);
-    auto brick2Tex = std::make_shared<Tin::Texture>("assets/textures/brick2.jpg", Tin::TextureType::ColorMap);
+    auto crateTex = std::make_shared<Tin::Texture>("assets/textures/container2.png", Tin::TextureType::ColorMap);
+    auto crateSpecTex = std::make_shared<Tin::Texture>("assets/textures/container2_specular.png", Tin::TextureType::SpecularMap);
 
-    std::vector<Tin::Material> materials = {
-        Tin::Material(Tin::Color::White, planksTex),
-        Tin::Material(Tin::Color::White, crateTex),
-        Tin::Material(Tin::Color::White, containerTex),
-        Tin::Material(Tin::Color::White, container2Tex),
-        Tin::Material(Tin::Color::White, metalTex),
-        Tin::Material(Tin::Color::White, metal2Tex),
-        Tin::Material(Tin::Color::White, marbleTex),
-        Tin::Material(Tin::Color::White, brickTex),
-        Tin::Material(Tin::Color::White, brick2Tex)
-    };
+    auto crateMat = std::make_shared<Tin::Material>(Tin::Color::White, crateTex, crateSpecTex);
+    crateMat->specularStrength = 1.0f;
+    crateMat->shininess = 64;
 
-    Tin::Mesh plane(Tin::Shape::Block, materials[0]);
-    plane.transform.Scale = glm::vec3(20.0f, 0.1f, 20.0f);
+    // Box mesh
+    auto boxMesh = std::make_shared<Tin::Mesh>(Tin::Shape::Block);
 
-    Tin::Mesh box(Tin::Shape::Block, materials[1]);
-    box.transform.Scale = glm::vec3(5.0f, 5.0f, 5.0f);
-    box.transform.Position = glm::vec3(0.0f, 7.0f, 0.0f);
+    // Create 100 boxes in a grid
+    int x = 0;
+    int z = 0;
+    for (int i = 1; i <= 100; ++i) {
+        Tin::Entity box = scene->CreateEntity("Box");
+        Tin::Transform& boxTransform = registry.AddComponent<Tin::Transform>(box);
+        boxTransform.Position = glm::vec3(x, 0.0f, z);
+        Tin::MeshRenderer& boxMeshRenderer = registry.AddComponent<Tin::MeshRenderer>(box);
+        boxMeshRenderer.meshAsset = boxMesh;
+        boxMeshRenderer.material = crateMat;
 
-    scene->AddMesh(plane);
-    scene->AddMesh(box);
+        x += 5.0f;
 
-    int32_t scale = 20000;
-    for (int i = 0; i < 1000; ++i) {
-        Tin::Mesh mesh(Tin::Shape::Block, materials[rand() % materials.size()]);
-
-        mesh.transform.Position = glm::vec3((rand() % scale) - scale / 2, (rand() % scale) - scale / 2, (rand() % scale) - scale / 2);
-        mesh.transform.Scale = glm::vec3(1 + rand() % 150, 1 + rand() % 150, 1 + rand() % 150);
-        mesh.transform.Rotation = glm::vec3(rand() % 100, rand() % 100, rand() % 100);
-        //mesh.material->color = Tin::Color(2 * (1 + rand() % 256), 2 * (1 + rand() % 256), 2 * (1 + rand() % 256));
-
-        scene->AddMesh(mesh);
+        if (i % 10 == 0) {
+            z += 5.0f;
+            x = 0;
+        }
     }
+
+    // Light
+    Tin::Entity light = scene->CreateEntity("Light");
+    Tin::Transform& lightTransform = registry.AddComponent<Tin::Transform>(light);
+    lightTransform.Position = glm::vec3(0.0f, 3.0f, 0.0f);
+    lightTransform.Rotation = glm::vec3(50.0f, -30.0f, 0.0f);
+    Tin::DirectionalLight& lightComponent = registry.AddComponent<Tin::DirectionalLight>(light);
 
     // Create skybox
     auto skybox = std::make_shared<Tin::Skybox>(faces);
@@ -384,7 +378,7 @@ void EditorApp::Run() {
             if (activeScene) {
                 activeScene->environment.solidColor = Tin::Color(colors[0], colors[1], colors[2]);
                 renderer.BeginScene(camera);
-                activeScene->Render(renderer);
+                activeScene->Render(renderer, camera);
                 renderer.EndScene();
 
                 // Temporary solution

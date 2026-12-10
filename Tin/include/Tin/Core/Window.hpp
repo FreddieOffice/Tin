@@ -6,7 +6,7 @@
 #include <string>
 
 namespace Tin {
-    enum class WindowAttribute  {
+    enum class WindowAttribute {
         Vsync,
         Maximized,
         Visible,
@@ -36,7 +36,7 @@ namespace Tin {
         // Setting position.x or position.y to a negative number will center the window on that axis
         explicit Window(const WindowConfig& config);
         ~Window();
-        
+
         // Swaps the front and back buffers
         void SwapBuffers() const;
         // Updates the window size and window position
