@@ -1,17 +1,28 @@
 # Tin
 
-Tin Engine is a 3D OpenGL game engine written in C++23  
-This is my 4th attempt at making a game engine, so there isnt much here right now  
+Tin Engine is a 3D OpenGL game engine written in C++23 made for learning purposes\
+Currently in very early stages of development
 
-## The engine uses
+Engine dependencies:
 
-**[GLFW](https://github.com/glfw/glfw) - creating and managing a window**  
-**[glad](https://github.com/Dav1dde/glad) - loading OpenGL functions**  
-**[glm](https://github.com/g-truc/glm) - math**  
-**[stb image](https://github.com/nothings/stb/blob/master/stb_image.h) - loading images**  
-**[stb image write](https://github.com/nothings/stb/blob/master/stb_image_write.h) - writing images**  
-**[miniaudio](https://github.com/mackron/miniaudio) - audio**
+- **[GLFW](https://github.com/glfw/glfw) - creating and managing a window**  
+- **[glad](https://github.com/Dav1dde/glad) - loading OpenGL functions**  
+- **[glm](https://github.com/g-truc/glm) - vector and matrix math**  
+- **[stb image](https://github.com/nothings/stb/blob/master/stb_image.h) - loading images**  
+- **[stb image write](https://github.com/nothings/stb/blob/master/stb_image_write.h) - writing images**  
+- **[miniaudio](https://github.com/mackron/miniaudio) - audio**
 
-## The editor uses
+Editor dependencies:
 
-**[Dear ImGui](https://github.com/ocornut/imgui) - editor UI**
+- **[Dear ImGui](https://github.com/ocornut/imgui) - editor UI**
+
+## Current features
+
+- Basic custom entity component system
+  - Sparse set based
+  - Components: identity, relationship, directionallight, transform, meshrenderer
+- Renderer
+  - Extremely basic lighting
+    - Only directional lights right now
+    - Using the phong lighting model
+  - Cubemap skybox
