@@ -22,7 +22,7 @@ struct Material {
 uniform Material u_material;
 
 // Light uniforms
-uniform float u_ambientStrength;
+uniform vec3 u_ambient;
 uniform vec3 u_lightDirection; // Only directional light for now
 uniform vec3 u_lightColor;
 uniform float u_lightIntensity;
@@ -56,7 +56,7 @@ void main() {
     }
 
     // Calculate all 3
-    ambient = u_ambientStrength * u_lightColor * matColor.rgb;
+    ambient = u_ambient * u_lightColor * matColor.rgb;
     diffuse = diff * u_lightColor * u_lightIntensity * matColor.rgb;
     specular = u_material.specularStrength * spec * u_lightColor;
 

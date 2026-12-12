@@ -174,7 +174,7 @@ namespace Tin {
                 currentShader->SetUniformVec3("u_camPosition", frameUniforms.camPosition);
 
                 // Lighting uniforms
-                currentShader->SetUniformFloat("u_ambientStrength", frameUniforms.ambientStrength);
+                currentShader->SetUniformVec3("u_ambient", frameUniforms.ambient);
                 currentShader->SetUniformFloat("u_lightIntensity", frameUniforms.lightIntensity);
                 currentShader->SetUniformVec3("u_lightDirection", frameUniforms.lightDirection);
                 currentShader->SetUniformVec3("u_lightColor", frameUniforms.lightColor);

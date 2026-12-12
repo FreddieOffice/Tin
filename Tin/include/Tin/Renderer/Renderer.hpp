@@ -2,7 +2,6 @@
 
 #include "Tin/Core/Window.hpp"
 #include "Tin/Core/Math/Color.hpp"
-#include "Tin/Core/Math/Transform.hpp"
 
 #include "Tin/Renderer/Objects/Camera.hpp"
 #include "Tin/Renderer/Objects/Mesh.hpp"
@@ -27,7 +26,7 @@ namespace Tin {
         glm::vec3 camPosition;
         glm::vec3 lightDirection;
         glm::vec3 lightColor;
-        float ambientStrength;
+        glm::vec3 ambient;
         float lightIntensity;
     };
 

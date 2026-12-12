@@ -12,7 +12,6 @@
 
 //// Math
 #include "Tin/Core/Math/Color.hpp"
-#include "Tin/Core/Math/Transform.hpp"
 #include "Tin/Core/Math/Vertex.hpp"
 
 //// ECS
@@ -42,6 +41,7 @@
 #include "Tin/Scene/Components/BasicComponents.hpp"
 #include "Tin/Scene/Components/LightComponents.hpp"
 #include "Tin/Scene/Components/MeshRenderer.hpp"
+#include "Tin/Scene/Components/Transform.hpp"
 
 // Audio
 #include "Tin/Audio/AudioEngine.hpp"

@@ -188,7 +188,7 @@ void EditorApp::Run() {
     Tin::Transform& lightTransform = registry.AddComponent<Tin::Transform>(light);
     lightTransform.Position = glm::vec3(0.0f, 3.0f, 0.0f);
     lightTransform.Rotation = glm::vec3(50.0f, -30.0f, 0.0f);
-    Tin::DirectionalLight& lightComponent = registry.AddComponent<Tin::DirectionalLight>(light);
+    registry.AddComponent<Tin::DirectionalLight>(light);
 
     // Create skybox
     auto skybox = std::make_shared<Tin::Skybox>(faces);

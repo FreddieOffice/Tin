@@ -22,7 +22,7 @@ namespace Tin {
 
         // Lighting
 
-        float ambientStrength = 0.3f;
+        glm::vec3 ambient = glm::vec3(0.2f, 0.2f, 0.2f);
     };
 
     class Scene {

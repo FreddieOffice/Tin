@@ -4,6 +4,7 @@
 #include "Tin/Scene/Components/BasicComponents.hpp"
 #include "Tin/Scene/Components/LightComponents.hpp"
 #include "Tin/Scene/Components/MeshRenderer.hpp"
+#include "Tin/Scene/Components/Transform.hpp"
 
 namespace Tin {
     Scene::Scene(const std::string& name, const Shader& basicShader, const Environment& environment) : name(name), m_basicShader(basicShader), environment(environment) {}
@@ -20,7 +21,7 @@ namespace Tin {
 
             // Set uniforms
             renderer.frameUniforms.camPosition = camera.position;
-            renderer.frameUniforms.ambientStrength = environment.ambientStrength;
+            renderer.frameUniforms.ambient = environment.ambient;
             renderer.frameUniforms.lightIntensity = light.intensity;
             renderer.frameUniforms.lightDirection = transform.GetForward();
             renderer.frameUniforms.lightColor = light.color;

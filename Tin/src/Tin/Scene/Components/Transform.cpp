@@ -1,5 +1,5 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Core/Math/Transform.hpp"
+#include "Tin/Scene/Components/Transform.hpp"
 
 namespace Tin {
 	Transform::Transform(const glm::vec3& position, const glm::vec3& rotation, const glm::vec3& scale) : Position(position), Rotation(rotation), Scale(scale) {}
@@ -30,7 +30,7 @@ namespace Tin {
     }
 
     glm::vec3 Transform::GetForward() const {
-        // Left handedness
+        // Left handed coordinate system
         return glm::normalize(glm::vec3(GetModelMatrix()[2]));
     }
 }
