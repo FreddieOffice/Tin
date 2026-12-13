@@ -151,7 +151,7 @@ void EditorApp::Run() {
     auto scene = std::make_shared<Tin::Scene>("Scene1", basicShader, environment);
     sceneManager.SetActiveScene(scene);
 
-    Tin::ECS::Registry& registry = scene->GetRegistry();
+    entt::registry& registry = scene->GetRegistry();
 
     // Create textures and materials
     auto crateTex = std::make_shared<Tin::Texture>("assets/textures/container2.png", Tin::TextureType::ColorMap);
@@ -168,10 +168,10 @@ void EditorApp::Run() {
     int x = 0;
     int z = 0;
     for (int i = 1; i <= 100; ++i) {
-        Tin::Entity box = scene->CreateEntity("Box");
-        Tin::Transform& boxTransform = registry.AddComponent<Tin::Transform>(box);
+        entt::entity box = scene->CreateEntity("Box");
+        Tin::Transform& boxTransform = registry.emplace<Tin::Transform>(box);
         boxTransform.Position = glm::vec3(x, 0.0f, z);
-        Tin::MeshRenderer& boxMeshRenderer = registry.AddComponent<Tin::MeshRenderer>(box);
+        Tin::MeshRenderer& boxMeshRenderer = registry.emplace<Tin::MeshRenderer>(box);
         boxMeshRenderer.meshAsset = boxMesh;
         boxMeshRenderer.material = crateMat;
 
@@ -184,11 +184,11 @@ void EditorApp::Run() {
     }
 
     // Light
-    Tin::Entity light = scene->CreateEntity("Light");
-    Tin::Transform& lightTransform = registry.AddComponent<Tin::Transform>(light);
+    entt::entity light = scene->CreateEntity("Light");
+    Tin::Transform& lightTransform = registry.emplace<Tin::Transform>(light);
     lightTransform.Position = glm::vec3(0.0f, 3.0f, 0.0f);
     lightTransform.Rotation = glm::vec3(50.0f, -30.0f, 0.0f);
-    registry.AddComponent<Tin::DirectionalLight>(light);
+    registry.emplace<Tin::DirectionalLight>(light);
 
     // Create skybox
     auto skybox = std::make_shared<Tin::Skybox>(faces);

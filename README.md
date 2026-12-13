@@ -5,11 +5,12 @@ Currently in very early stages of development
 
 Engine dependencies:
 
-- **[GLFW](https://github.com/glfw/glfw) - creating and managing a window**  
-- **[glad](https://github.com/Dav1dde/glad) - loading OpenGL functions**  
-- **[glm](https://github.com/g-truc/glm) - vector and matrix math**  
-- **[stb image](https://github.com/nothings/stb/blob/master/stb_image.h) - loading images**  
-- **[stb image write](https://github.com/nothings/stb/blob/master/stb_image_write.h) - writing images**  
+- **[GLFW](https://github.com/glfw/glfw) - creating and managing a window**
+- **[glad](https://github.com/Dav1dde/glad) - loading OpenGL functions**
+- **[glm](https://github.com/g-truc/glm) - vector and matrix math**
+- **[EnTT](https://github.com/skypjack/entt) - entity component system**
+- **[stb image](https://github.com/nothings/stb/blob/master/stb_image.h) - loading images**
+- **[stb image write](https://github.com/nothings/stb/blob/master/stb_image_write.h) - writing images**
 - **[miniaudio](https://github.com/mackron/miniaudio) - audio**
 
 Editor dependencies:
@@ -18,8 +19,7 @@ Editor dependencies:
 
 ## Current features
 
-- Basic custom entity component system
-  - Sparse set based
+- Entity component system using EnTT
   - Components: identity, relationship, directionallight, transform, meshrenderer
 - Renderer
   - Extremely basic lighting

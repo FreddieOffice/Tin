@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Tin/Core/ECS/Registry.hpp"
-
 #include "Tin/Renderer/Objects/Camera.hpp"
 #include "Tin/Renderer/Renderer.hpp"
+
+#include "entt/entt.hpp"
 
 #include <vector>
 
@@ -39,19 +39,19 @@ namespace Tin {
 
         // Creates an entity
         // Optional name parameter (default is "Object")
-        Entity CreateEntity(const std::string& name = "Object");
+        entt::entity CreateEntity(const std::string& name = "Object");
         // Destroys an entity
-        void DestroyEntity(Entity entity);
+        void DestroyEntity(entt::entity entity);
 
         // Checks if an entity is a descendant of another entity
-        [[nodiscard]] bool IsDescendant(Entity entity, Entity possibleAncestor);
+        [[nodiscard]] bool IsDescendant(entt::entity entity, entt::entity possibleAncestor);
         // Sets the parent of an entity
-        void SetParent(Entity entity, Entity newParent);
+        void SetParent(entt::entity entity, entt::entity newParent);
 
-        // Returns the ECS registry
-        ECS::Registry& GetRegistry();
+        // Returns the EnTT ECS registry
+        entt::registry& GetRegistry();
     private:
-        ECS::Registry m_registry;
+        entt::registry m_registry;
         Shader m_basicShader;
     };
 }

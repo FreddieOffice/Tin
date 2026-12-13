@@ -14,8 +14,7 @@ namespace Tin {
         renderer.Clear();
 
         // Loop through every light (only directional light for now)
-        ECS::View lightView = m_registry.CreateView<Transform, DirectionalLight>();
-        lightView.Each([&](Transform& transform, DirectionalLight& light) {
+        m_registry.view<Transform, DirectionalLight>().each([&](Transform& transform, DirectionalLight& light) {
             // Skip inactive lights
             if (!light.isActive) { return; }
 
@@ -28,8 +27,7 @@ namespace Tin {
         });
 
         // Loop through every mesh
-        ECS::View renderView = m_registry.CreateView<Transform, MeshRenderer>();
-        renderView.Each([&](Transform& transform, MeshRenderer& meshRenderer) {
+        m_registry.view<Transform, MeshRenderer>().each([&](Transform& transform, MeshRenderer& meshRenderer) {
             // Skip invisible meshes
             if (!meshRenderer.isVisible) { return; }
             if (!meshRenderer.meshAsset || !meshRenderer.material) { return; }
@@ -45,93 +43,93 @@ namespace Tin {
     }
 
     void Scene::Destroy() {
-        m_registry.Clear();
+        m_registry.clear();
     }
 
-    Entity Scene::CreateEntity(const std::string& name) {
-        Entity entity = m_registry.CreateEntity();
+    entt::entity Scene::CreateEntity(const std::string& name) {
+        entt::entity entity = m_registry.create();
 
         // Add basic components
-        m_registry.AddComponent<IdentityComponent>(entity, name);
-        m_registry.AddComponent<RelationshipComponent>(entity);
+        m_registry.emplace<IdentityComponent>(entity, name);
+        m_registry.emplace<RelationshipComponent>(entity);
 
         return entity;
     }
 
-    void Scene::DestroyEntity(Entity entity) {
-        if (m_registry.HasComponent<RelationshipComponent>(entity)) {
-            RelationshipComponent& entityRel = m_registry.GetComponent<RelationshipComponent>(entity);
+    void Scene::DestroyEntity(entt::entity entity) {
+        if (m_registry.all_of<RelationshipComponent>(entity)) {
+            RelationshipComponent& entityRel = m_registry.get<RelationshipComponent>(entity);
 
-            if (entityRel.parent != NullEntity && m_registry.HasComponent<RelationshipComponent>(entityRel.parent)) {
+            if (entityRel.parent != entt::null && m_registry.all_of<RelationshipComponent>(entityRel.parent)) {
                 // Remove entity from the children list of its parent
-                RelationshipComponent& parentRel = m_registry.GetComponent<RelationshipComponent>(entityRel.parent);
+                RelationshipComponent& parentRel = m_registry.get<RelationshipComponent>(entityRel.parent);
                 std::erase(parentRel.children, entity);
             }
 
             // Remove its children
-            std::vector<Entity> entityChildren = entityRel.children;
-            for (Entity child : entityChildren) {
-                m_registry.GetComponent<RelationshipComponent>(child).parent = NullEntity;
+            std::vector<entt::entity> entityChildren = entityRel.children;
+            for (entt::entity child : entityChildren) {
+                m_registry.get<RelationshipComponent>(child).parent = entt::null;
                 DestroyEntity(child);
             }
         }
 
-        m_registry.DestroyEntity(entity);
+        m_registry.destroy(entity);
     }
 
-    bool Scene::IsDescendant(Entity entity, Entity possibleAncestor) {
+    bool Scene::IsDescendant(entt::entity entity, entt::entity possibleAncestor) {
         // An entity can't be its own descendant, and invalid entities can't be descendants
-        if (entity == possibleAncestor || entity == NullEntity || possibleAncestor == NullEntity) { return false; }
+        if (entity == possibleAncestor || entity == entt::null || possibleAncestor == entt::null) { return false; }
         // If it has no relationship component, it has no parent
-        if (!m_registry.HasComponent<RelationshipComponent>(entity)) { return false; }
+        if (!m_registry.all_of<RelationshipComponent>(entity)) { return false; }
 
-        Entity currentParent = m_registry.GetComponent<RelationshipComponent>(entity).parent;
+        entt::entity currentParent = m_registry.get<RelationshipComponent>(entity).parent;
 
         // Walk up the hierarchy
-        while (currentParent != NullEntity) {
+        while (currentParent != entt::null) {
             if (currentParent == possibleAncestor) { return true; }
-            if (!m_registry.HasComponent<RelationshipComponent>(currentParent)) { break; }
+            if (!m_registry.all_of<RelationshipComponent>(currentParent)) { break; }
 
             // Go up one level
-            currentParent = m_registry.GetComponent<RelationshipComponent>(currentParent).parent;
+            currentParent = m_registry.get<RelationshipComponent>(currentParent).parent;
         }
 
         return false;
     }
 
-    void Scene::SetParent(Entity entity, Entity newParent) {
-        if (entity == NullEntity || entity == newParent) { return; }
-        if (newParent != NullEntity && IsDescendant(newParent, entity)) { return; }
+    void Scene::SetParent(entt::entity entity, entt::entity newParent) {
+        if (entity == entt::null || entity == newParent) { return; }
+        if (newParent != entt::null && IsDescendant(newParent, entity)) { return; }
 
         // Check if entity and new parent both have relationship component
-        if (!m_registry.HasComponent<RelationshipComponent>(entity)) {
-            m_registry.AddComponent<RelationshipComponent>(entity);
+        if (!m_registry.all_of<RelationshipComponent>(entity)) {
+            m_registry.emplace<RelationshipComponent>(entity);
         }
 
-        if (newParent != NullEntity && !m_registry.HasComponent<RelationshipComponent>(newParent)) {
-            m_registry.AddComponent<RelationshipComponent>(newParent);
+        if (newParent != entt::null && !m_registry.all_of<RelationshipComponent>(newParent)) {
+            m_registry.emplace<RelationshipComponent>(newParent);
         }
 
-        RelationshipComponent& childRel = m_registry.GetComponent<RelationshipComponent>(entity);
+        RelationshipComponent& childRel = m_registry.get<RelationshipComponent>(entity);
 
         // Do nothing if it has the same parent already
         if (childRel.parent == newParent) { return; }
 
         // Check if it already has a parent and remove it from the children list of the old parent if it does
-        if (m_registry.HasComponent<RelationshipComponent>(childRel.parent)) {
-            RelationshipComponent& oldParentRel = m_registry.GetComponent<RelationshipComponent>(childRel.parent);
+        if (m_registry.all_of<RelationshipComponent>(childRel.parent)) {
+            RelationshipComponent& oldParentRel = m_registry.get<RelationshipComponent>(childRel.parent);
             std::erase(oldParentRel.children, entity);
         }
 
         // Set new parent
         childRel.parent = newParent;
         // Add entity to the children list of new parent
-        if (newParent != NullEntity) {
-            m_registry.GetComponent<RelationshipComponent>(newParent).children.push_back(entity);
+        if (newParent != entt::null) {
+            m_registry.get<RelationshipComponent>(newParent).children.push_back(entity);
         }
     }
 
-    ECS::Registry& Scene::GetRegistry() {
+    entt::registry& Scene::GetRegistry() {
         return m_registry;
     }
 }

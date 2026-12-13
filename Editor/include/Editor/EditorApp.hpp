@@ -2,7 +2,7 @@
 
 #include "Tin/Tin.hpp"
 
-class EditorApp : public Tin::Application {
+class EditorApp final : public Tin::Application {
 public:
     EditorApp();
     ~EditorApp();

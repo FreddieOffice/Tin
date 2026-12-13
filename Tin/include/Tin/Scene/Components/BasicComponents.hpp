@@ -2,7 +2,7 @@
 
 // Basic components: identity component and relationship component
 
-#include "Tin/Core/ECS/Entity.hpp"
+#include "entt/entt.hpp"
 
 #include <string>
 #include <vector>
@@ -14,7 +14,7 @@ namespace Tin {
     };
 
     struct RelationshipComponent {
-        Entity parent = NullEntity;
-        std::vector<Entity> children;
+        entt::entity parent = entt::null;
+        std::vector<entt::entity> children;
     };
 }

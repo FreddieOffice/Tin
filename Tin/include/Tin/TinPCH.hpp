@@ -51,6 +51,8 @@
 #include "glm/gtx/rotate_vector.hpp"
 #include "glm/gtx/vector_angle.hpp"
 
+#include "entt/entt.hpp"
+
 #include "stb/stb_image.h"
 #include "stb/stb_image_write.h"
 //#include "stb/stb_image_resize2.h"
