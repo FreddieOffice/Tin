@@ -1,8 +1,5 @@
 #pragma once
 
-#include "Tin/Renderer/Resources/Shader.hpp"
-#include "Tin/Renderer/Objects/Camera.hpp"
-
 #include <string>
 #include <vector>
 #include <memory>

@@ -49,7 +49,7 @@ namespace Tin {
         void SetParent(entt::entity entity, entt::entity newParent);
 
         // Returns the EnTT ECS registry
-        entt::registry& GetRegistry();
+        [[nodiscard]] entt::registry& GetRegistry();
     private:
         entt::registry m_registry;
         Shader m_basicShader;

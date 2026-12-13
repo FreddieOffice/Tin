@@ -150,7 +150,7 @@ namespace Tin {
     }
 
     void Renderer::Submit(Mesh& mesh, Material& material, const glm::mat4& transform, Shader& shader) {
-        m_commandQueue.push_back({&mesh, &material, transform, &shader});
+        m_commandQueue.emplace_back(&mesh, &material, transform, &shader);
     }
 
     void Renderer::EndScene() {
