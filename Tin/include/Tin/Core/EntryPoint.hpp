@@ -1,6 +1,5 @@
-// Entry point must be included only once
-#ifdef TIN_ENTRY_POINT
-    #error Entry point already included!
+#if defined(TIN_ENTRY_POINT)
+    #error Entry point must be included only once!
 #endif
 
 #define TIN_ENTRY_POINT
@@ -14,3 +13,14 @@ int main() {
 
     return 0;
 }
+
+// Windows entry point
+#if defined(TIN_PLATFORM_WINDOWS) && defined(TIN_DIST)
+
+#include <windows.h>
+
+int WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd) {
+    main();
+}
+
+#endif

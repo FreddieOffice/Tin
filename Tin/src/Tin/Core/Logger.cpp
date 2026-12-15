@@ -3,58 +3,50 @@
 
 namespace Tin {
     namespace Logger {
+        #if !defined(TIN_DIST)
+
         namespace {
-            constexpr uint8_t DarkGreen = 2;
-            constexpr uint8_t DarkRed = 4;
-            constexpr uint8_t DarkYellow = 6;
-            constexpr uint8_t Green = 10;
-            constexpr uint8_t Red = 12;
-            constexpr uint8_t Yellow = 14;
-            constexpr uint8_t White = 15;
-
-            constexpr std::array<uint8_t, 3> typeColors = {Green, Yellow, Red};
-            constexpr std::array<uint8_t, 3> messageColors = {DarkGreen, DarkYellow, DarkRed};
-
             std::mutex logMutex;
 
-            void SetTextColor(uint8_t color) {
-                SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
-            }
-
-            std::string LevelToString(Level level) {
-                switch (level) {
-                    case Level::Info: return "Info";
-                    case Level::Warning: return "Warning";
-                    case Level::Error: return "Error";
-                }
-            }
-
             std::string CurrentDateTime() {
-                auto now = std::chrono::system_clock::now();
-                std::time_t time = std::chrono::system_clock::to_time_t(now);
-
                 // Get time in the local timezone
-                std::tm local_tm;
-                localtime_s(&local_tm, &time);
+                std::chrono::zoned_time localTime{std::chrono::current_zone(), std::chrono::system_clock::now()};
+                return std::format("{:%d-%m-%Y %H:%M:%OS}", localTime);
+            }
 
-                // Get the string
-                std::ostringstream oss;
-                oss << std::put_time(&local_tm, "%d-%m-%Y %H:%M:%S");
+            // Dark green - 32
+            // Dark yellow - 33
+            // Dark red - 31
+            // Bright green - 92
+            // Bright yellow - 93
+            // Bright red - 91
+            void Log(std::string_view label, uint16_t infoColor, uint16_t messageColor, std::string_view message) {
+                std::scoped_lock lock(logMutex);
 
-                return oss.str();
+                std::print("{} ", CurrentDateTime());
+                std::print("\033[{}m{}: ", infoColor, label);
+                std::println("\033[{}m{}\033[0m", messageColor, message);
             }
         }
 
-        void Log(Level level, const std::string& message) {
-            std::scoped_lock<std::mutex> lock(logMutex);
-
-            SetTextColor(White);
-            std::cout << CurrentDateTime() << " ";
-            SetTextColor(typeColors[static_cast<uint8_t>(level)]);
-            std::cout << LevelToString(level) << ": ";
-            SetTextColor(messageColors[static_cast<uint8_t>(level)]);
-            std::cout << message << "\n";
-            SetTextColor(White);
+        void Info(std::string_view message) {
+            Log("Info", 92, 32, message);
         }
+
+        void Warn(std::string_view message) {
+            Log("Warning", 93, 33, message);
+        }
+
+        void Error(std::string_view message) {
+            Log("Error", 91, 31, message);
+        }
+
+        #elif defined(TIN_DIST)
+
+        void Info(std::string_view message) {}
+        void Warn(std::string_view message) {}
+        void Error(std::string_view message) {}
+
+        #endif
     }
 }

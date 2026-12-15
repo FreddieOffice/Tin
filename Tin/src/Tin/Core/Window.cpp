@@ -44,11 +44,11 @@ namespace Tin {
 
         m_glfwHandle = glfwCreateWindow(m_config.size.x, m_config.size.y, config.title.c_str(), nullptr, nullptr);
         if (!m_glfwHandle) {
-            Logger::Log(Logger::Level::Error, "Failed to create window!");
+            Logger::Error("Failed to create window!");
             return;
         }
 
-        Logger::Log(Logger::Level::Info, "Window created successfully");
+        Logger::Info("Window created successfully");
 
         // Set icon
         if (!config.icon.empty()) {
@@ -58,7 +58,7 @@ namespace Tin {
             image[0].pixels = stbi_load(config.icon.c_str(), &image[0].width, &image[0].height, nullptr, STBI_rgb_alpha);
 
             if (!image[0].pixels) {
-                Logger::Log(Logger::Level::Error, "Failed to load icon with filename " + config.icon + ":\n" + stbi_failure_reason());
+                Logger::Error("Failed to load icon with filename " + config.icon + ":\n" + stbi_failure_reason());
             } else {
                 glfwSetWindowIcon(m_glfwHandle, 1, image);
             }
@@ -73,17 +73,17 @@ namespace Tin {
         // Create an OpenGL context
         int32_t version = gladLoadGL(glfwGetProcAddress);
         if (version == 0) {
-            Logger::Log(Logger::Level::Error, "Failed to create OpenGL context!");
+            Logger::Error("Failed to create OpenGL context!");
             return;
         }
 
-        Logger::Log(Logger::Level::Info, "OpenGL context created successfully");
+        Logger::Info("OpenGL context created successfully");
 
         // Print OpenGL info
-		Logger::Log(Logger::Level::Info, ("OpenGL version: "  + std::string(reinterpret_cast<const char*>(glGetString(GL_VERSION)))));
-		Logger::Log(Logger::Level::Info, ("GLSL version: "    + std::string(reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)))));
-		Logger::Log(Logger::Level::Info, ("OpenGL vendor: "   + std::string(reinterpret_cast<const char*>(glGetString(GL_VENDOR)))));
-		Logger::Log(Logger::Level::Info, ("OpenGL renderer: " + std::string(reinterpret_cast<const char*>(glGetString(GL_RENDERER)))));
+		Logger::Info(("OpenGL version: "  + std::string(reinterpret_cast<const char*>(glGetString(GL_VERSION)))));
+		Logger::Info(("GLSL version: "    + std::string(reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)))));
+		Logger::Info(("OpenGL vendor: "   + std::string(reinterpret_cast<const char*>(glGetString(GL_VENDOR)))));
+		Logger::Info(("OpenGL renderer: " + std::string(reinterpret_cast<const char*>(glGetString(GL_RENDERER)))));
 
         // Set framebuffer size and glViewport
         glfwGetFramebufferSize(m_glfwHandle, &m_framebufferSize.x, &m_framebufferSize.y);
@@ -177,7 +177,7 @@ namespace Tin {
             image[0].pixels = stbi_load(filename.c_str(), &image[0].width, &image[0].height, nullptr, STBI_rgb_alpha);
 
             if (!image[0].pixels) {
-                Logger::Log(Logger::Level::Error, "Failed to load icon with filename " + filename + ":\n" + stbi_failure_reason());
+                Logger::Error("Failed to load icon with filename " + filename + ":\n" + stbi_failure_reason());
             } else {
                 glfwSetWindowIcon(m_glfwHandle, 1, image);
             }
@@ -207,22 +207,16 @@ namespace Tin {
         switch (attribute) {
         case WindowAttribute::Vsync:
             return m_config.vsync;
-            break;
         case WindowAttribute::Maximized:
             return m_config.maximized;
-            break;
         case WindowAttribute::Visible:
             return m_config.visible;
-            break;
         case WindowAttribute::Resizable:
             return m_config.resizable;
-            break;
         case WindowAttribute::Decorated:
             return m_config.decorated;
-            break;
         case WindowAttribute::Floating:
             return m_config.floating;
-            break;
         }
     }
 

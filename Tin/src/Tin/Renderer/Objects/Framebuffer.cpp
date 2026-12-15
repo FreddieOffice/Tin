@@ -26,10 +26,10 @@ namespace Tin {
 		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, m_rbo);
 
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
-			Logger::Log(Logger::Level::Error, "Failed to create framebuffer: framebuffer incomplete");
+			Logger::Error("Failed to create framebuffer: framebuffer incomplete");
             Destroy();
 		} else {
-			Logger::Log(Logger::Level::Info, "Framebuffer with id " + std::to_string(m_id) + " successfully created");
+			Logger::Info("Framebuffer with id " + std::to_string(m_id) + " successfully created");
 		}
 
 		Unbind();

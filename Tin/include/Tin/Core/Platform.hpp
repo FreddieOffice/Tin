@@ -2,9 +2,9 @@
 
 // Platform detection
 
-#ifdef _WIN32
+#if defined(_WIN32)
     // Windows platforms
-	#ifdef _WIN64
+	#if defined(_WIN64)
 		// Windows x64
 		#define TIN_PLATFORM_WINDOWS
 	#elif
@@ -31,7 +31,7 @@
 #elif defined(__unix__)
     // Unix platforms
 	// __ANDROID__ must be checked before anything else since it has __linux__ defined
-	#ifdef __ANDROID__
+	#if defined(__ANDROID__)
 		// Android
 		#define TIN_PLATFORM_ANDROID
 		#error Android is not supported

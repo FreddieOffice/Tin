@@ -5,19 +5,19 @@ namespace Tin {
     InputHandler::InputHandler(const Window& window) : m_handle(window.GetGlfwHandle()) {}
 
     bool InputHandler::IsKeyPressed(Key key) const {
-        return (glfwGetKey(m_handle, static_cast<uint32_t>(key)) == GLFW_PRESS);
+        return (glfwGetKey(m_handle, static_cast<int>(key)) == GLFW_PRESS);
     }
 
     bool InputHandler::IsMouseButtonPressed(MouseButton button) const {
-        return (glfwGetMouseButton(m_handle, static_cast<uint32_t>(button)) == GLFW_PRESS);
+        return (glfwGetMouseButton(m_handle, static_cast<int>(button)) == GLFW_PRESS);
     }
 
     bool InputHandler::IsKeyReleased(Key key) const {
-        return (glfwGetKey(m_handle, static_cast<uint32_t>(key)) == GLFW_RELEASE);
+        return (glfwGetKey(m_handle, static_cast<int>(key)) == GLFW_RELEASE);
     }
 
     bool InputHandler::IsMouseButtonReleased(MouseButton button) const {
-        return (glfwGetMouseButton(m_handle, static_cast<uint32_t>(button)) == GLFW_RELEASE);
+        return (glfwGetMouseButton(m_handle, static_cast<int>(button)) == GLFW_RELEASE);
     }
 
     void InputHandler::SetCursorState(CursorState state) {

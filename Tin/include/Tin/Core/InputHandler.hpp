@@ -6,7 +6,7 @@
 
 namespace Tin {
     // Keyboard keys
-    enum class Key {
+    enum class Key : uint16_t {
         Space = 32,
         Apostrophe = 39, /* ' */
         Comma = 44, /* , */
@@ -130,7 +130,7 @@ namespace Tin {
     };
 
     // Mouse buttons
-    enum class MouseButton {
+    enum class MouseButton : uint8_t {
         LeftButton = 0,
         RightButton = 1,
         MiddleButton = 2,

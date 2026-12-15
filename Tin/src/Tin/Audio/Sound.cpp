@@ -8,11 +8,11 @@ namespace Tin {
         // Load the sound
         ma_result result = ma_sound_init_from_file(engine.GetMiniaudioEngine(), filename.c_str(), MA_SOUND_FLAG_DECODE | MA_SOUND_FLAG_ASYNC, nullptr, nullptr, &m_handle);
         if (result != MA_SUCCESS) {
-            Logger::Log(Logger::Level::Error, "Failed to load sound with filename " + filename + ": " + ma_result_description(result));
+            Logger::Error("Failed to load sound with filename " + filename + ": " + ma_result_description(result));
             return;
         }
 
-        Logger::Log(Logger::Level::Info, "Successfully loaded sound with filename " + filename);
+        Logger::Info("Successfully loaded sound with filename " + filename);
     }
 
     void Sound::Destroy() {

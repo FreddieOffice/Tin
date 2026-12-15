@@ -1,15 +1,11 @@
 #pragma once
 
-#include <string>
+#include <string_view>
 
 namespace Tin {
     namespace Logger {
-        enum class Level {
-            Info,
-            Warning,
-            Error
-        };
-
-        void Log(Level level, const std::string& message);
+        void Info(std::string_view message);
+        void Warn(std::string_view message);
+        void Error(std::string_view message);
     }
 }

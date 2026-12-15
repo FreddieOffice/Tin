@@ -6,15 +6,13 @@
 // Platform
 #include "Tin/Core/Platform.hpp"
 
-#ifdef TIN_PLATFORM_WINDOWS
+#if defined(TIN_PLATFORM_WINDOWS)
     #include <windows.h>
 #endif
 
 // General
 #include <utility>
 #include <limits>
-#include <typeindex>
-#include <type_traits>
 
 // Data types, containers
 #include <cstdint>
@@ -22,13 +20,16 @@
 #include <array>
 #include <vector>
 #include <string>
+#include <string_view>
 #include <tuple>
 
 // Streams and I/O
-#include <iostream>
-#include <iomanip>
 #include <fstream>
-#include <sstream>
+
+#if !defined(TIN_DIST)
+    #include <format>
+    #include <print>
+#endif
 
 // Functional and logic
 #include <algorithm>

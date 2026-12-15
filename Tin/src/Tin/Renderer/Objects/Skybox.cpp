@@ -24,15 +24,15 @@ namespace Tin {
 
             if (data) {
                 glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, GL_RGB8, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-                Logger::Log(Logger::Level::Info, ("Image for skybox with filename " + faces[i] + " was successfully created"));
+                Logger::Info(("Image for skybox with filename " + faces[i] + " was successfully created"));
             } else {
-                Logger::Log(Logger::Level::Error, ("Failed to load image for skybox with filename " + faces[i] + ":\n" + stbi_failure_reason()));
+                Logger::Error(("Failed to load image for skybox with filename " + faces[i] + ":\n" + stbi_failure_reason()));
             }
 
             stbi_image_free(data);
         }
 
-        Logger::Log(Logger::Level::Info, "Successfully created skybox");
+        Logger::Info("Successfully created skybox");
     }
 
     void Skybox::Destroy() {

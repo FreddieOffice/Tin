@@ -7,6 +7,11 @@ project "Editor"
 
     kind "ConsoleApp"
 
+    filter "configurations:Dist"
+        kind "WindowedApp"
+
+    filter {}
+
     includedirs {
         "include/",
         "include/Editor/",
@@ -28,22 +33,4 @@ project "Editor"
         "assets/**"
     }
 
-    -- Global Defines
     defines {"GLM_ENABLE_EXPERIMENTAL"}
-
-    -- Configurations
-    filter {"configurations:Debug"}
-        symbols "On"
-        staticruntime "Off"
-
-    filter {"configurations:Release"}
-        optimize "Speed"
-        staticruntime "On"
-
-    filter {}
-
-    -- Platforms
-    filter {"platforms:x64"}
-        architecture "x86_64"
-
-    filter {}
