@@ -6,7 +6,7 @@
 
 #include "Tin/Tin.hpp"
 
-#include "IconsFontAwesome7.hpp"
+#include "IconsFontAwesome7.h"
 
 namespace Gui {
     // For docking

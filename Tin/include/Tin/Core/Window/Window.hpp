@@ -75,6 +75,6 @@ namespace Tin {
     private:
         GLFWwindow* m_glfwHandle = nullptr;
         WindowConfig m_config;
-        glm::ivec2 m_framebufferSize;
+        glm::ivec2 m_framebufferSize{};
     };
 }
