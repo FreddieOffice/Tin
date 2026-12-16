@@ -1,13 +1,15 @@
 #include "Tin/TinPCH.hpp"
 #include "Tin/Renderer/Resources/Texture.hpp"
 
+#include "stb/stb_image.h"
+
 namespace Tin {
 	Texture::Texture(const std::string& filename, TextureType type) : m_filename(filename), m_slot(static_cast<uint32_t>(type)) {
 		stbi_set_flip_vertically_on_load(true);
 
 		uint8_t* data = stbi_load(filename.c_str(), &m_size.x, &m_size.y, &m_channels, STBI_default);
 		if (!data) {
-			Logger::Error(("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
+			Logger::Error("Failed to load texture with filename {}:\n{}", filename, stbi_failure_reason());
 			return;
 		}
 
@@ -47,7 +49,7 @@ namespace Tin {
 
 		stbi_image_free(data);
 
-		Logger::Info(("Texture with id " + std::to_string(m_id) + " and filename " + filename + " was successfully created"));
+		Logger::Info("Texture with id {} and filename {} was successfully created", m_id, filename);
 	}
 
 	void Texture::Bind() const {
@@ -65,7 +67,7 @@ namespace Tin {
 
 	void Texture::ChangeTexture(const std::string& filename) {
 		if (m_id == 0) {
-			Logger::Error(("Failed to change texture with id " + std::to_string(m_id) + ":\n" + "Original texture was invalid"));
+			Logger::Error("Failed to change texture with id {}:\nOriginal texture was invalid", m_id);
 			return;
 		}
 
@@ -73,7 +75,7 @@ namespace Tin {
 
 		uint8_t* data = stbi_load(filename.c_str(), &m_size.x, &m_size.y, &m_channels, STBI_default);
 		if (!data) {
-			Logger::Error(("Failed to load texture with filename " + filename + ":\n" + stbi_failure_reason()));
+			Logger::Error("Failed to load texture with filename {}:\n{}", filename, stbi_failure_reason());
 			return;
 		}
 
@@ -104,7 +106,7 @@ namespace Tin {
 
 		stbi_image_free(data);
 
-		Logger::Info(("Successfully changed texture with id " + std::to_string(m_id) + " and filename " + m_filename + " to " + filename));
+		Logger::Info("Successfully changed texture with id {} and filename {} to {}", m_id, m_filename, filename);
 
 		m_filename = filename;
 	}

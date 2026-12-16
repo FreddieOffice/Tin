@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Tin/Core/Window.hpp"
+#include "Tin/Core/Window/Window.hpp"
 #include "Tin/Core/Math/Color.hpp"
 
 #include "Tin/Renderer/Objects/Camera.hpp"
@@ -32,7 +32,7 @@ namespace Tin {
 
     class Renderer {
     public:
-        FrameUniforms frameUniforms;
+        FrameUniforms frameUniforms{};
 
         Renderer();
         ~Renderer();
@@ -70,9 +70,8 @@ namespace Tin {
     private:
         // Render queue
         std::vector<RenderPacket> m_commandQueue;
-        glm::mat4 m_projectionMatrix;
-        glm::mat4 m_viewMatrix;
-        FrameUniforms m_frameUniforms;
+        glm::mat4 m_projectionMatrix{};
+        glm::mat4 m_viewMatrix{};
         uint32_t m_drawCalls = 0;
         uint32_t m_triangles = 0;
 

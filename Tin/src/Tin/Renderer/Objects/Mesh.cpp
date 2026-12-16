@@ -46,7 +46,7 @@ namespace Tin {
         return m_vertices;
     }
 
-	uint32_t Mesh::GetVerticesCount() const {
+	size_t Mesh::GetVerticesCount() const {
 		return m_vertices.size();
 	}
 
@@ -54,7 +54,7 @@ namespace Tin {
         return m_indices;
     }
 
-	uint32_t Mesh::GetIndicesCount() const {
+	size_t Mesh::GetIndicesCount() const {
 		return m_indices.size();
 	}
 

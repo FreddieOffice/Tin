@@ -1,5 +1,5 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Core/InputHandler.hpp"
+#include "Tin/Core/Window/InputHandler.hpp"
 
 namespace Tin {
     InputHandler::InputHandler(const Window& window) : m_handle(window.GetGlfwHandle()) {}

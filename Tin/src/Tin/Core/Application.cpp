@@ -3,7 +3,7 @@
 
 namespace Tin {
     static void GLFWErrorCallback(int32_t error, const char* description) {
-        Logger::Error(std::string(description));
+        Logger::Error("{}", description);
     }
 
     Application::Application() {

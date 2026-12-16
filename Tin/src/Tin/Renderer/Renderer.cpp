@@ -1,6 +1,8 @@
 #include "Tin/TinPCH.hpp"
 #include "Tin/Renderer/Renderer.hpp"
 
+#include "stb/stb_image_write.h"
+
 namespace Tin {
     namespace {
         // Cube vertices for skybox
@@ -136,9 +138,9 @@ namespace Tin {
         int32_t result = stbi_write_png(filename.c_str(), size.x, size.y, 3, pixelData.data(), size.x * 3);
 
         if (result == 0) {
-			Logger::Error(("Failed to capture to " + filename));
+			Logger::Error("Failed to capture to {}", filename);
 		} else {
-            Logger::Info(("Successfully saved a capture to " + filename));
+            Logger::Info("Successfully saved a capture to {}", filename);
 		}
     }
 
@@ -155,8 +157,8 @@ namespace Tin {
 
     void Renderer::EndScene() {
         // Sort by shader and material
-        std::sort(m_commandQueue.begin(), m_commandQueue.end(), [](const RenderPacket& a, const RenderPacket& b) {
-            return std::tie(a.shader, a.material) < std::tie(b.shader, b.material);
+        std::ranges::sort(m_commandQueue, {}, [](const RenderPacket& p) {
+            return std::tie(p.shader, p.material);
         });
 
         Shader* currentShader = nullptr;
@@ -189,10 +191,10 @@ namespace Tin {
             // Render the mesh
             glBindVertexArray(cmd.mesh->GetVao());
             currentShader->SetUniformMat4("u_model", cmd.transform);
-		    glDrawElements(GL_TRIANGLES, cmd.mesh->GetIndicesCount(), GL_UNSIGNED_INT, nullptr);
+		    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(cmd.mesh->GetIndicesCount()), GL_UNSIGNED_INT, nullptr);
 
             ++m_drawCalls;
-            m_triangles += cmd.mesh->GetIndicesCount() / 3;
+            m_triangles += static_cast<uint32_t>(cmd.mesh->GetIndicesCount()) / 3;
         }
 
         m_commandQueue.clear();

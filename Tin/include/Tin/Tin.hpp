@@ -4,15 +4,17 @@
 
 // Core
 #include "Tin/Core/Application.hpp"
-#include "Tin/Core/InputHandler.hpp"
 #include "Tin/Core/Logger.hpp"
 #include "Tin/Core/Platform.hpp"
 #include "Tin/Core/Utils.hpp"
-#include "Tin/Core/Window.hpp"
+#include "Tin/Core/Assertions.hpp"
+
+//// Window
+#include "Tin/Core/Window/Window.hpp"
+#include "Tin/Core/Window/InputHandler.hpp"
 
 //// Math
 #include "Tin/Core/Math/Color.hpp"
-#include "Tin/Core/Math/Vertex.hpp"
 
 // Renderer
 #include "Tin/Renderer/Renderer.hpp"
@@ -27,6 +29,7 @@
 #include "Tin/Renderer/Resources/Shader.hpp"
 #include "Tin/Renderer/Resources/Texture.hpp"
 #include "Tin/Renderer/Resources/Material.hpp"
+#include "Tin/Renderer/Resources/Vertex.hpp"
 
 // Scene
 #include "Tin/Scene/Scene.hpp"

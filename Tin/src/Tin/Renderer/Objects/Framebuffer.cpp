@@ -29,7 +29,7 @@ namespace Tin {
 			Logger::Error("Failed to create framebuffer: framebuffer incomplete");
             Destroy();
 		} else {
-			Logger::Info("Framebuffer with id " + std::to_string(m_id) + " successfully created");
+			Logger::Info("Framebuffer with id {} successfully created", m_id);
 		}
 
 		Unbind();

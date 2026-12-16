@@ -5,7 +5,7 @@
 
 #include "entt/entt.hpp"
 
-#include <vector>
+#include <array>
 
 namespace Tin {
     enum class SkyType {
@@ -17,7 +17,7 @@ namespace Tin {
         // Sky
 
         SkyType type;
-        std::vector<std::string> skyboxFaces;
+        std::array<std::string, 6> skyboxFaces;
         Color solidColor;
 
         // Lighting

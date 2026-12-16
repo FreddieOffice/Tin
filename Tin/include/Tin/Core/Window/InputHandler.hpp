@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Tin/Core/Window.hpp"
+#include "Tin/Core/Window/Window.hpp"
 
 #include "glm/glm.hpp"
 

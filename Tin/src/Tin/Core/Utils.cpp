@@ -3,7 +3,7 @@
 
 namespace Tin::Utils {
     std::string ReadFile(const std::string& filepath) {
-        std::ifstream file(filepath, std::ios::binary | std::ios::ate);
+        std::fstream file(filepath, std::ios::in | std::ios::binary | std::ios::ate);
 
         if (file) {
             std::string contents;
@@ -15,7 +15,7 @@ namespace Tin::Utils {
 
             return contents;
         } else {
-            Logger::Error(("Failed to read file " + filepath));
+            Logger::Error("Failed to read file {}", filepath);
             return "";
         }
     }

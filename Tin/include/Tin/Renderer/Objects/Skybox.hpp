@@ -1,8 +1,7 @@
 #pragma once
 
 #include <string>
-#include <vector>
-#include <memory>
+#include <array>
 
 namespace Tin {
     class Skybox {
@@ -14,17 +13,17 @@ namespace Tin {
         // -Y (bottom),
         // +Z (front),
         // -Z (back)
-        explicit Skybox(const std::vector<std::string>& faces);
+        explicit Skybox(const std::array<std::string, 6>& faces);
 
         // Destroys the skybox
         void Destroy();
 
         // Returns the skyboxes faces
-        [[nodiscard]] std::vector<std::string> GetFaces() const;
+        [[nodiscard]] const std::array<std::string, 6> GetFaces() const;
         // Returns the skybox's cubemap texture id
         [[nodiscard]] uint32_t GetCubemapId() const;
     private:
         uint32_t m_cubemapId;
-        std::vector<std::string> m_faces;
+        std::array<std::string, 6> m_faces{};
     };
 }

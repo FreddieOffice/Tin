@@ -30,6 +30,8 @@
 	#endif
 #elif defined(__unix__)
     // Unix platforms
+    #define TIN_PLATFORM_UNIX
+
 	// __ANDROID__ must be checked before anything else since it has __linux__ defined
 	#if defined(__ANDROID__)
 		// Android
@@ -48,4 +50,14 @@
 	#endif
 #else
 	#error Unknown platform
+#endif
+
+// Compiler detection
+
+#if defined(__clang__)
+    #define TIN_CLANG
+#elif defined(__GNUC__)
+    #define TIN_GCC
+#elif defined(_MSC_VER)
+    #define TIN_MSVC
 #endif

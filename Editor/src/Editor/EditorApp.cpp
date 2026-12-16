@@ -9,7 +9,6 @@
 #include "glm/gtx/rotate_vector.hpp"
 #include "glm/gtx/vector_angle.hpp"
 
-#include <iostream>
 #include <vector>
 #include <array>
 
@@ -93,8 +92,6 @@ EditorApp::~EditorApp() {
 }
 
 void EditorApp::Run() {
-    srand(time(nullptr));
-
     Tin::WindowConfig config {
         .title = "Tin Editor",
         .icon = "assets/textures/smiley.png",
@@ -124,7 +121,7 @@ void EditorApp::Run() {
     // Editor camera
     Tin::Camera camera(window.GetFramebufferSize(), glm::vec3(0.0f, 2.0f, -3.0f), glm::vec3(0.0f, 0.0f, 1.0f), 90.0f, 0.1f, 10000.0f);
 
-    /*std::vector<std::string> faces = {
+    /*std::array<std::string, 6> faces = {
         "assets/textures/skybox/Clear/vz_clear_right.png",
         "assets/textures/skybox/Clear/vz_clear_left.png",
         "assets/textures/skybox/Clear/vz_clear_up.png",
@@ -133,7 +130,7 @@ void EditorApp::Run() {
         "assets/textures/skybox/Clear/vz_clear_back.png"
     };*/
 
-    std::vector<std::string> faces = {
+    std::array<std::string, 6> faces = {
         "assets/textures/skybox/Moody/vz_moody_right.png",
         "assets/textures/skybox/Moody/vz_moody_left.png",
         "assets/textures/skybox/Moody/vz_moody_up.png",
@@ -175,10 +172,10 @@ void EditorApp::Run() {
         boxMeshRenderer.meshAsset = boxMesh;
         boxMeshRenderer.material = crateMat;
 
-        x += 5.0f;
+        x += 5;
 
         if (i % 10 == 0) {
-            z += 5.0f;
+            z += 5;
             x = 0;
         }
     }

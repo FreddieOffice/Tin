@@ -1,5 +1,7 @@
 #include "Tin/TinPCH.hpp"
-#include "Tin/Core/Window.hpp"
+#include "Tin/Core/Window/Window.hpp"
+
+#include "stb/stb_image.h"
 
 namespace Tin {
     Window::Window(const WindowConfig& config) : m_config(config) {
@@ -58,7 +60,7 @@ namespace Tin {
             image[0].pixels = stbi_load(config.icon.c_str(), &image[0].width, &image[0].height, nullptr, STBI_rgb_alpha);
 
             if (!image[0].pixels) {
-                Logger::Error("Failed to load icon with filename " + config.icon + ":\n" + stbi_failure_reason());
+                Logger::Error("Failed to load icon with filename {}:\n{}", config.icon, stbi_failure_reason());
             } else {
                 glfwSetWindowIcon(m_glfwHandle, 1, image);
             }
@@ -80,10 +82,10 @@ namespace Tin {
         Logger::Info("OpenGL context created successfully");
 
         // Print OpenGL info
-		Logger::Info(("OpenGL version: "  + std::string(reinterpret_cast<const char*>(glGetString(GL_VERSION)))));
-		Logger::Info(("GLSL version: "    + std::string(reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)))));
-		Logger::Info(("OpenGL vendor: "   + std::string(reinterpret_cast<const char*>(glGetString(GL_VENDOR)))));
-		Logger::Info(("OpenGL renderer: " + std::string(reinterpret_cast<const char*>(glGetString(GL_RENDERER)))));
+		Logger::Info("OpenGL version: {}", reinterpret_cast<const char*>(glGetString(GL_VERSION)));
+		Logger::Info("GLSL version: {}", reinterpret_cast<const char*>(glGetString(GL_SHADING_LANGUAGE_VERSION)));
+		Logger::Info("OpenGL vendor: {}", reinterpret_cast<const char*>(glGetString(GL_VENDOR)));
+		Logger::Info("OpenGL renderer: {}", reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
 
         // Set framebuffer size and glViewport
         glfwGetFramebufferSize(m_glfwHandle, &m_framebufferSize.x, &m_framebufferSize.y);
@@ -177,7 +179,7 @@ namespace Tin {
             image[0].pixels = stbi_load(filename.c_str(), &image[0].width, &image[0].height, nullptr, STBI_rgb_alpha);
 
             if (!image[0].pixels) {
-                Logger::Error("Failed to load icon with filename " + filename + ":\n" + stbi_failure_reason());
+                Logger::Error("Failed to load icon with filename {}:\n{}", filename, stbi_failure_reason());
             } else {
                 glfwSetWindowIcon(m_glfwHandle, 1, image);
             }
@@ -217,6 +219,8 @@ namespace Tin {
             return m_config.decorated;
         case WindowAttribute::Floating:
             return m_config.floating;
+        default:
+            return false;
         }
     }
 

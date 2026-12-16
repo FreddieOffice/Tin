@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Tin/Core/Math/Vertex.hpp"
+#include "Tin/Renderer/Resources/Vertex.hpp"
 
 namespace Tin {
     enum class Shape {
@@ -27,11 +27,11 @@ namespace Tin {
         // Returns the mesh vertices
         [[nodiscard]] const std::vector<Vertex>& GetVertices() const;
         // Returns the amount of vertices the mesh has
-        [[nodiscard]] uint32_t GetVerticesCount() const;
+        [[nodiscard]] size_t GetVerticesCount() const;
         // Returns the mesh indices
         [[nodiscard]] const std::vector<uint32_t>& GetIndices() const;
         // Returns the amount of indices the mesh has
-        [[nodiscard]] uint32_t GetIndicesCount() const;
+        [[nodiscard]] size_t GetIndicesCount() const;
         // Returns the mesh shape
         [[nodiscard]] Shape GetShape() const;
         // Returns the mesh vertex array buffer object

@@ -17,6 +17,7 @@ workspace "Tin"
     filter "system:Windows"
         staticruntime "On"
         systemversion "latest"
+        usestandardpreprocessor "On"
         defines {"NOMINMAX", "WIN32_LEAN_AND_MEAN"}
 
     filter {}
