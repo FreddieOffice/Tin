@@ -114,8 +114,8 @@ void EditorApp::Run() {
 
     // Create shaders
     Tin::Shader basicShader(
-        Tin::Utils::ReadFile("assets/shaders/basic.vert.glsl"),
-        Tin::Utils::ReadFile("assets/shaders/basic.frag.glsl")
+        Tin::Utils::ReadFile("assets/shaders/basic.vert"),
+        Tin::Utils::ReadFile("assets/shaders/basic.frag")
     );
 
     // Editor camera

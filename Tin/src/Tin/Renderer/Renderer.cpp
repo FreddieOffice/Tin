@@ -51,7 +51,7 @@ namespace Tin {
         };
 
         const std::string skyboxVertShader = R"(
-            #version 330 core
+            #version 460 core
             layout (location = 0) in vec3 aPos;
 
             out vec3 TexCoords;
@@ -67,7 +67,7 @@ namespace Tin {
         )";
 
         const std::string skyboxFragShader = R"(
-            #version 330 core
+            #version 460 core
             out vec4 FragColor;
 
             in vec3 TexCoords;

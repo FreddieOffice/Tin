@@ -4,13 +4,76 @@
 #include "stb/stb_image.h"
 
 namespace Tin {
+    #if !defined(TIN_DIST)
+
+    static void GlfwErrorCallback(int32_t error, const char* description) {
+        Logger::Error("GLFW error ({}): {}", error, description);
+    }
+
+    static void GlDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, [[maybe_unused]] GLsizei length, const GLchar* message, [[maybe_unused]] const void* userParam) {
+        // Get the source as a string
+        std::string sourceString = "";
+        switch (source) {
+        case GL_DEBUG_SOURCE_API: sourceString = "API"; break;
+        case GL_DEBUG_SOURCE_WINDOW_SYSTEM: sourceString = "Window system"; break;
+        case GL_DEBUG_SOURCE_SHADER_COMPILER: sourceString = "Shader compiler"; break;
+        case GL_DEBUG_SOURCE_THIRD_PARTY: sourceString = "Third party"; break;
+        case GL_DEBUG_SOURCE_APPLICATION: sourceString = "Application"; break;
+        case GL_DEBUG_SOURCE_OTHER: sourceString = "Other"; break;
+        }
+
+        // Get the type as a string
+        std::string typeString = "";
+        switch (type) {
+        case GL_DEBUG_TYPE_ERROR: typeString = "Error"; break;
+        case GL_DEBUG_TYPE_DEPRECATED_BEHAVIOR: typeString = "Deprecated behaviour"; break;
+        case GL_DEBUG_TYPE_UNDEFINED_BEHAVIOR: typeString = "Undefined behaviour"; break;
+        case GL_DEBUG_TYPE_PORTABILITY: typeString = "Portability"; break;
+        case GL_DEBUG_TYPE_PERFORMANCE: typeString = "Performance"; break;
+        case GL_DEBUG_TYPE_MARKER: typeString = "Marker"; break;
+        case GL_DEBUG_TYPE_PUSH_GROUP: typeString = "Push group"; break;
+        case GL_DEBUG_TYPE_POP_GROUP: typeString = "Pop group"; break;
+        case GL_DEBUG_TYPE_OTHER: typeString = "Other"; break;
+        }
+
+        // Different log for each severity level
+        std::string severityString = "";
+        switch (severity) {
+        case GL_DEBUG_SEVERITY_LOW:
+            severityString = "Low";
+            Logger::Warn("OpenGL warning ({}): {}\nSource: {}\nType: {}\nSeverity: {}", id, message, sourceString, typeString, severityString);
+            break;
+        case GL_DEBUG_SEVERITY_MEDIUM:
+            severityString = "Medium";
+            Logger::Warn("OpenGL warning ({}): {}\nSource: {}\nType: {}\nSeverity: {}", id, message, sourceString, typeString, severityString);
+            break;
+        case GL_DEBUG_SEVERITY_HIGH:
+            severityString = "High";
+            Logger::Error("OpenGL error ({}): {}\nSource: {}\nType: {}\nSeverity: {}", id, message, sourceString, typeString, severityString);
+            break;
+        }
+    }
+
+    #endif
+
     Window::Window(const WindowConfig& config) : m_config(config) {
         glfwDefaultWindowHints();
 
         // OpenGL context related window hints
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
         glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
+        // Debugging
+        #if !defined(TIN_DIST)
+
+        // GLFW error callback
+        glfwSetErrorCallback(GlfwErrorCallback);
+
+        // Create OpenGL debug context
+        glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, true);
+
+        #endif
 
         // Get the video mode
         GLFWmonitor* monitor = glfwGetPrimaryMonitor();
@@ -90,6 +153,24 @@ namespace Tin {
         // Set framebuffer size and glViewport
         glfwGetFramebufferSize(m_glfwHandle, &m_framebufferSize.x, &m_framebufferSize.y);
         glViewport(0, 0, m_framebufferSize.x, m_framebufferSize.y);
+
+        // Set up OpenGL debug context
+        #if !defined(TIN_DIST)
+
+        GLint flags{};
+        glGetIntegerv(GL_CONTEXT_FLAGS, &flags);
+        if (flags & GL_CONTEXT_FLAG_DEBUG_BIT) {
+            // Initialize debug output
+            glEnable(GL_DEBUG_OUTPUT);
+            glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+
+            // Set the debug callback
+            glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DONT_CARE, 0, nullptr, GL_TRUE);
+            glDebugMessageControl(GL_DONT_CARE, GL_DONT_CARE, GL_DEBUG_SEVERITY_NOTIFICATION, 0, nullptr, GL_FALSE);
+            glDebugMessageCallback(GlDebugCallback, nullptr);
+        }
+
+        #endif
     }
 
     Window::~Window() {

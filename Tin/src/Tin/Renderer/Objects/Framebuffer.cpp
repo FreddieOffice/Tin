@@ -65,6 +65,9 @@ namespace Tin {
 		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, size.x, size.y);
 
         m_size = glm::ivec2(size.x, size.y);
+
+        glBindTexture(GL_TEXTURE_2D, 0);
+        glBindRenderbuffer(GL_RENDERBUFFER, 0);
     }
 
     glm::ivec2 Framebuffer::GetSize() const {
