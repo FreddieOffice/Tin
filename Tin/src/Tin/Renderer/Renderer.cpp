@@ -145,8 +145,9 @@ namespace Tin {
     }
 
     void Renderer::BeginScene(const Camera& camera) {
-        m_projectionMatrix = camera.GetProjectionMatrix();
-        m_viewMatrix = camera.GetViewMatrix();
+        m_viewData.projectionMatrix = camera.GetProjectionMatrix();
+        m_viewData.viewMatrix = camera.GetViewMatrix();
+        m_viewData.camPosition = camera.position;
         m_drawCalls = 0;
         m_triangles = 0;
     }
@@ -171,15 +172,21 @@ namespace Tin {
                 currentShader->Use();
 
                 // Setting camera uniforms
-                currentShader->SetUniformMat4("u_camProjection", m_projectionMatrix);
-                currentShader->SetUniformMat4("u_camView", m_viewMatrix);
-                currentShader->SetUniformVec3("u_camPosition", frameUniforms.camPosition);
+                currentShader->SetUniformMat4("u_camProjection", m_viewData.projectionMatrix);
+                currentShader->SetUniformMat4("u_camView", m_viewData.viewMatrix);
+                currentShader->SetUniformVec3("u_camPosition", m_viewData.camPosition);
 
                 // Lighting uniforms
-                currentShader->SetUniformVec3("u_ambient", frameUniforms.ambient);
-                currentShader->SetUniformFloat("u_lightIntensity", frameUniforms.lightIntensity);
-                currentShader->SetUniformVec3("u_lightDirection", frameUniforms.lightDirection);
-                currentShader->SetUniformVec3("u_lightColor", frameUniforms.lightColor);
+                currentShader->SetUniformVec3("u_ambient", m_frameUniforms.ambient);
+                currentShader->SetUniformFloat("u_lightIntensity", m_frameUniforms.lightIntensity);
+                currentShader->SetUniformVec3("u_lightDirection", m_frameUniforms.lightDirection);
+                currentShader->SetUniformVec3("u_lightColor", m_frameUniforms.lightColor);
+
+                // Fog uniforms
+                currentShader->SetUniformInt("u_fog.useFog", m_frameUniforms.fog.useFog);
+                currentShader->SetUniformVec3("u_fog.color", m_frameUniforms.fog.color);
+                currentShader->SetUniformFloat("u_fog.start", m_frameUniforms.fog.start);
+                currentShader->SetUniformFloat("u_fog.end", m_frameUniforms.fog.end);
             }
 
             // Bind material
@@ -208,6 +215,10 @@ namespace Tin {
         glViewport(0, 0, size.x, size.y);
     }
 
+    void Renderer::SetFrameUniforms(const FrameUniforms& frameUniforms) {
+        m_frameUniforms = frameUniforms;
+    }
+
     void Renderer::SetSkybox(std::shared_ptr<Skybox> skybox) {
         m_skybox = std::move(skybox);
     }
@@ -226,8 +237,8 @@ namespace Tin {
         glDepthFunc(GL_LEQUAL);
 
         m_skyboxShader.Use();
-        m_skyboxShader.SetUniformMat4("u_camProjection", m_projectionMatrix);
-        m_skyboxShader.SetUniformMat4("u_camView", glm::mat4(glm::mat3(m_viewMatrix))); // Remove translation
+        m_skyboxShader.SetUniformMat4("u_camProjection", m_viewData.projectionMatrix);
+        m_skyboxShader.SetUniformMat4("u_camView", glm::mat4(glm::mat3(m_viewData.viewMatrix))); // Remove translation
 
         // Bind the cubemap
         glActiveTexture(GL_TEXTURE0);

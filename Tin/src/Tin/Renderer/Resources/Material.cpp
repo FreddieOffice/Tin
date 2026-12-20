@@ -12,7 +12,6 @@ namespace Tin {
 			shader.SetUniformInt("u_material.hasColorMap", 0);
 		} else {
 			shader.SetUniformInt("u_material.hasColorMap", 1);
-            colorMap->Bind();
 	        colorMap->TextureUnit(shader, "u_material.colorMap");
 		}
 
@@ -21,7 +20,6 @@ namespace Tin {
 			shader.SetUniformInt("u_material.hasSpecularMap", 0);
 		} else {
 			shader.SetUniformInt("u_material.hasSpecularMap", 1);
-            specularMap->Bind();
 	        specularMap->TextureUnit(shader, "u_material.specularMap");
 		}
 

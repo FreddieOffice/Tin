@@ -10,6 +10,8 @@
 #include "Tin/Renderer/Resources/Material.hpp"
 #include "Tin/Renderer/Resources/Shader.hpp"
 
+#include "Tin/Scene/Environment.hpp"
+
 #include "glm/glm.hpp"
 
 #include <string>
@@ -22,8 +24,14 @@ namespace Tin {
         Shader* shader;
     };
 
-    struct FrameUniforms {
+    struct ViewData {
+        glm::mat4 projectionMatrix;
+        glm::mat4 viewMatrix;
         glm::vec3 camPosition;
+    };
+
+    struct FrameUniforms {
+        Fog fog;
         glm::vec3 lightDirection;
         glm::vec3 lightColor;
         glm::vec3 ambient;
@@ -32,8 +40,6 @@ namespace Tin {
 
     class Renderer {
     public:
-        FrameUniforms frameUniforms{};
-
         Renderer();
         ~Renderer();
 
@@ -53,6 +59,7 @@ namespace Tin {
         void SetClearColor(const Color& clearColor) const;
         // Sets the OpenGL viewport size
         void SetViewportSize(const glm::ivec2& size) const;
+        void SetFrameUniforms(const FrameUniforms& frameUniforms);
 
         // Sets the skybox
         void SetSkybox(std::shared_ptr<Skybox> skybox);
@@ -70,8 +77,8 @@ namespace Tin {
     private:
         // Render queue
         std::vector<RenderPacket> m_commandQueue;
-        glm::mat4 m_projectionMatrix{};
-        glm::mat4 m_viewMatrix{};
+        ViewData m_viewData{};
+        FrameUniforms m_frameUniforms{};
         uint32_t m_drawCalls = 0;
         uint32_t m_triangles = 0;
 

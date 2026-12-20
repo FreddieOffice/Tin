@@ -16,9 +16,7 @@ namespace Tin {
 	public:
 		Texture(const std::string& filename, TextureType type);
 
-		// Binds the texture
-		void Bind() const;
-		// Destroys  the texture
+		// Destroys the texture
 		void Destroy() const;
 
 		// Assigns a texture unit to a texture uniform

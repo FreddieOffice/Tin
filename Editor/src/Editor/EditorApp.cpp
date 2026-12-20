@@ -143,7 +143,13 @@ void EditorApp::Run() {
     Tin::Environment environment {
         .type = Tin::SkyType::Skybox,
         .skyboxFaces = faces,
-        .solidColor = TinBlue
+        .solidColor = TinBlue,
+
+        .fog = Tin::Fog {
+            .useFog = true,
+            .start = 0.0f,
+            .end = 1000.0f
+        }
     };
     auto scene = std::make_shared<Tin::Scene>("Scene1", basicShader, environment);
     sceneManager.SetActiveScene(scene);
@@ -161,23 +167,33 @@ void EditorApp::Run() {
     // Box mesh
     auto boxMesh = std::make_shared<Tin::Mesh>(Tin::Shape::Block);
 
-    // Create 100 boxes in a grid
+    int size = 10;
+    int distance = size * 25;
     int x = 0;
+    int y = 0;
     int z = 0;
-    for (int i = 1; i <= 100; ++i) {
-        entt::entity box = scene->CreateEntity("Box");
-        Tin::Transform& boxTransform = registry.emplace<Tin::Transform>(box);
-        boxTransform.Position = glm::vec3(x, 0.0f, z);
-        Tin::MeshRenderer& boxMeshRenderer = registry.emplace<Tin::MeshRenderer>(box);
-        boxMeshRenderer.meshAsset = boxMesh;
-        boxMeshRenderer.material = crateMat;
+    for (int i = 1; i <= size; ++i) {
+        for (int j = 1; j <= size; ++j) {
+            for (int k = 1; k <= size; ++k) {
+                entt::entity box = scene->CreateEntity("Box");
 
-        x += 5;
+                Tin::Transform& boxTransform = registry.emplace<Tin::Transform>(box);
+                boxTransform.Scale = glm::vec3(25.0f, 25.0f, 25.0f);
+                boxTransform.Position = glm::vec3(x, y, z);
 
-        if (i % 10 == 0) {
-            z += 5;
-            x = 0;
+                Tin::MeshRenderer& boxMeshRenderer = registry.emplace<Tin::MeshRenderer>(box);
+                boxMeshRenderer.meshAsset = boxMesh;
+                boxMeshRenderer.material = crateMat;
+
+                z += distance;
+            }
+
+            x += distance;
+            z = 0;
         }
+
+        x = 0;
+        y += distance;
     }
 
     // Light
@@ -185,7 +201,8 @@ void EditorApp::Run() {
     Tin::Transform& lightTransform = registry.emplace<Tin::Transform>(light);
     lightTransform.Position = glm::vec3(0.0f, 3.0f, 0.0f);
     lightTransform.Rotation = glm::vec3(50.0f, -30.0f, 0.0f);
-    registry.emplace<Tin::DirectionalLight>(light);
+    Tin::DirectionalLight& lightComponent = registry.emplace<Tin::DirectionalLight>(light);
+    //lightComponent.intensity = 10.0f;
 
     // Create skybox
     auto skybox = std::make_shared<Tin::Skybox>(faces);
@@ -375,7 +392,7 @@ void EditorApp::Run() {
             if (activeScene) {
                 activeScene->environment.solidColor = Tin::Color(colors[0], colors[1], colors[2]);
                 renderer.BeginScene(camera);
-                activeScene->Render(renderer, camera);
+                activeScene->Render(renderer);
                 renderer.EndScene();
 
                 // Temporary solution

@@ -9,9 +9,11 @@
 namespace Tin {
     Scene::Scene(const std::string& name, const Shader& basicShader, const Environment& environment) : name(name), m_basicShader(basicShader), environment(environment) {}
 
-    void Scene::Render(Renderer& renderer, const Camera& camera) {
+    void Scene::Render(Renderer& renderer) {
         renderer.SetClearColor(environment.solidColor);
         renderer.Clear();
+
+        FrameUniforms frameUniforms{};
 
         // Loop through every light (only directional light for now)
         m_registry.view<Transform, DirectionalLight>().each([&](Transform& transform, DirectionalLight& light) {
@@ -19,11 +21,10 @@ namespace Tin {
             if (!light.isActive) { return; }
 
             // Set uniforms
-            renderer.frameUniforms.camPosition = camera.position;
-            renderer.frameUniforms.ambient = environment.ambient;
-            renderer.frameUniforms.lightIntensity = light.intensity;
-            renderer.frameUniforms.lightDirection = transform.GetForward();
-            renderer.frameUniforms.lightColor = light.color;
+            frameUniforms.ambient = environment.ambient;
+            frameUniforms.lightIntensity = light.intensity;
+            frameUniforms.lightDirection = transform.GetForward();
+            frameUniforms.lightColor = light.color;
         });
 
         // Loop through every mesh
@@ -35,6 +36,14 @@ namespace Tin {
             // Submit meshes to the renderer
             renderer.Submit(*meshRenderer.meshAsset, *meshRenderer.material, transform.GetModelMatrix(), m_basicShader);
         });
+
+        // Set fog uniforms
+        frameUniforms.fog.useFog = environment.fog.useFog;
+        frameUniforms.fog.color = environment.fog.color;
+        frameUniforms.fog.start = environment.fog.start;
+        frameUniforms.fog.end = environment.fog.end;
+
+        renderer.SetFrameUniforms(frameUniforms);
 
         // Submit the skybox last (if the sky type is skybox)
         /*if (environment.type == SkyType::Skybox) {

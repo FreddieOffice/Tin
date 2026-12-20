@@ -1,8 +1,7 @@
 #pragma once
 
 // Common engine stuff
-#include "Tin/Core/Logger.hpp"
-//#include "Tin/Core/Assertions.hpp"
+#include "Tin/Core/Assertions.hpp"
 
 // Standard library
 #include <cstdint>

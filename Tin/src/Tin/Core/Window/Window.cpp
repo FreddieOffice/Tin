@@ -10,7 +10,7 @@ namespace Tin {
         Logger::Error("GLFW error ({}): {}", error, description);
     }
 
-    static void GlDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, [[maybe_unused]] GLsizei length, const GLchar* message, [[maybe_unused]] const void* userParam) {
+    static void GlDebugCallback(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei /*length*/, const GLchar* message, const void* /*userParam*/) {
         // Get the source as a string
         std::string sourceString = "";
         switch (source) {

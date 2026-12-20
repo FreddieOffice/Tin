@@ -39,7 +39,6 @@ namespace Tin {
 		// Set texture parameters
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
@@ -52,16 +51,13 @@ namespace Tin {
 		Logger::Info("Texture with id {} and filename {} was successfully created", m_id, filename);
 	}
 
-	void Texture::Bind() const {
-		glActiveTexture(GL_TEXTURE0 + m_slot);
-		glBindTexture(GL_TEXTURE_2D, m_id);
-	}
-
 	void Texture::Destroy() const {
 		glDeleteTextures(1, &m_id);
 	}
 
 	void Texture::TextureUnit(Shader& shader, const std::string& uniform) const {
+        glActiveTexture(GL_TEXTURE0 + m_slot);
+		glBindTexture(GL_TEXTURE_2D, m_id);
 		shader.SetUniformInt(uniform, m_slot);
 	}
 
